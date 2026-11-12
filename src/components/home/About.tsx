@@ -1,0 +1,195 @@
+
+"use client";
+
+import Image from "next/image";
+import {
+  motion,
+  useReducedMotion,
+} from "motion/react";
+import { aboutData } from "@/data/about";
+
+export default function About() {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <section
+      id="about"
+      className="relative z-20 min-h-screen overflow-hidden rounded-t-[28px] border-t border-white/10 bg-black px-5 py-20 text-white shadow-[0_-25px_90px_rgba(0,0,0,0.65)] md:px-12 md:py-28 lg:px-20"
+    >
+      <motion.div
+        aria-hidden="true"
+        animate={reduceMotion ? {} : {
+          backgroundPosition: ["0px 0px", "10px 10px"],
+          opacity: [0.55, 0.85, 0.55],
+        }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+        style={{
+          backgroundImage: "radial-gradient(circle, rgb(59 130 246 / 95%) 1.3px, transparent 1.8px)",
+          backgroundSize: "18px 18px",
+        }}
+        className="pointer-events-none absolute left-5 top-6 z-0 h-24 w-24 md:left-10 md:top-10 md:h-28 md:w-28"
+      />
+      <motion.div
+        aria-hidden="true"
+        animate={reduceMotion ? {} : {
+          backgroundPosition: ["0px 0px", "-10px 10px"],
+          opacity: [0.5, 0.8, 0.5],
+        }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        style={{
+          backgroundImage: "radial-gradient(circle, rgb(59 130 246 / 90%) 1.3px, transparent 1.8px)",
+          backgroundSize: "18px 18px",
+        }}
+        className="pointer-events-none absolute right-5 top-6 z-0 h-24 w-24 md:right-10 md:top-10 md:h-28 md:w-28"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl">
+
+        {/* Section label */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-8 text-xs font-medium uppercase tracking-[0.3em] text-[#00D9FF]"
+        >
+          {aboutData.label}
+        </motion.p>
+
+        {/* Main two-column layout */}
+        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
+
+          {/* Left content */}
+          <motion.div
+            initial={{ opacity: 0, x: -45 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8 }}
+          >
+            <h2 className="max-w-xl text-4xl font-semibold leading-[1.1] tracking-tight md:text-6xl">
+              {aboutData.heading}
+              <span className="block text-[#3B82F6]">
+                {aboutData.highlightedHeading}
+              </span>
+            </h2>
+
+            <p className="mt-8 max-w-lg text-lg leading-8 text-[#F5F5F5]">
+              {aboutData.introduction}
+            </p>
+
+            <p className="mt-5 max-w-lg text-sm leading-8 text-[#A3A3A3]">
+              {aboutData.description}
+            </p>
+
+          </motion.div>
+
+          {/* Right founder portrait */}
+          <div className="relative flex min-h-[500px] items-center justify-center md:min-h-[680px]">
+            <motion.div
+              aria-hidden="true"
+              animate={reduceMotion ? {} : { opacity: [0.45, 0.85, 0.45], scale: [0.92, 1.08, 0.92] }}
+              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+              className="pointer-events-none absolute z-0 h-[340px] w-[340px] rounded-full bg-[#3B82F6]/25 blur-[100px] md:h-[500px] md:w-[500px]"
+            />
+
+            {/* Rotating outer ring */}
+            <motion.div
+              animate={
+                reduceMotion ? {} : { rotate: 360 }
+              }
+              transition={{
+                duration: 30,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="absolute z-30 h-[350px] w-[350px] rounded-full border border-dashed border-[#3B82F6]/55 md:h-[500px] md:w-[500px]"
+            />
+
+            {/* Rotating inner ring */}
+            <motion.div
+              animate={
+                reduceMotion ? {} : { rotate: -360 }
+              }
+              transition={{
+                duration: 40,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="absolute z-30 h-[315px] w-[315px] rounded-full border border-[#3B82F6]/50 shadow-[0_0_30px_rgba(59,130,246,0.18)] md:h-[455px] md:w-[455px]"
+            >
+              <span className="absolute left-1/2 top-0 h-2 w-2 rounded-full bg-[#3B82F6] shadow-[0_0_20px_#3B82F6]" />
+            </motion.div>
+
+            <div className="pointer-events-none absolute z-20 h-[285px] w-[285px] rounded-full border border-[#3B82F6]/35 bg-[radial-gradient(circle_at_35%_30%,rgba(59,130,246,0.2),rgba(4,12,25,0.12)_62%,transparent_100%)] shadow-[inset_0_0_55px_rgba(59,130,246,0.12)] md:h-[410px] md:w-[410px]" />
+
+            {/* Founder image */}
+            <motion.div
+              initial={{
+                opacity: 0,
+                scale: reduceMotion ? 1 : 0.9,
+              }}
+              whileInView={{
+                opacity: 1,
+                scale: 1,
+              }}
+              viewport={{ once: true }}
+              transition={{ duration: 1 }}
+              className="relative z-20 h-[285px] w-[285px] -translate-y-6 overflow-hidden rounded-full md:h-[410px] md:w-[410px] md:-translate-y-8"
+            >
+              <Image
+                src={aboutData.image}
+                alt="Founder of Northrop Management"
+                fill
+                sizes="(max-width: 768px) 285px, 410px"
+                className="object-cover object-center"
+              />
+            </motion.div>
+
+            {/* Floating card top */}
+            <motion.div
+              animate={
+                reduceMotion ? {} : { y: [0, -10, 0] }
+              }
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute right-0 top-10 z-40 hidden rounded-xl border border-white/10 bg-black/60 p-4 shadow-xl backdrop-blur-xl md:block"
+            >
+              <p className="text-[10px] uppercase tracking-widest text-[#00D9FF]">
+                {aboutData.floatingCards[0].label}
+              </p>
+
+              <p className="mt-2 text-sm font-medium">
+                {aboutData.floatingCards[0].value}
+              </p>
+            </motion.div>
+
+            {/* Floating card bottom */}
+            <motion.div
+              animate={
+                reduceMotion ? {} : { y: [0, 10, 0] }
+              }
+              transition={{
+                duration: 6,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute bottom-12 left-0 z-40 hidden rounded-xl border border-white/10 bg-black/60 p-4 shadow-xl backdrop-blur-xl md:block"
+            >
+              <p className="text-[10px] uppercase tracking-widest text-[#00D9FF]">
+                {aboutData.floatingCards[1].label}
+              </p>
+
+              <p className="mt-2 text-sm font-medium">
+                {aboutData.floatingCards[1].value}
+              </p>
+            </motion.div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+}
