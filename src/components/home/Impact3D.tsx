@@ -2,10 +2,7 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import {
-  Float,
-  MeshTransmissionMaterial,
-} from "@react-three/drei";
+import { Float } from "@react-three/drei";
 import { useRef } from "react";
 import * as THREE from "three";
 

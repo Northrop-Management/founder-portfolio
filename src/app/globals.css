@@ -56,7 +56,9 @@ body {
 
 /* Keep panels visible during stacking */
 .journey-stack-panel > article {
-  min-height: min(700px, 78svh);
+  aspect-ratio: 3 / 2;
+  min-height: min(600px, 78svh);
+  max-height: 600px;
 }
 
 /* Tablet */
@@ -76,22 +78,31 @@ body {
   }
 
   .journey-stack-panel > article {
+    aspect-ratio: auto;
     min-height: auto;
+    max-height: none;
   }
 }
 
-.journey-stack-panel > article {
-  transition:
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
+/* EXPERTISE SECTION */
+
+#expertise {
+  scroll-margin-top: 80px;
 }
 
-@media (hover: hover) {
-  .journey-stack-panel > article:hover {
-    border-color: rgba(59, 130, 246, 0.45);
+/* Smoother hover effects */
+@media (hover: hover) and (pointer: fine) {
+  #expertise article {
+    transition:
+      background-color 0.45s ease,
+      border-color 0.45s ease;
+  }
+}
 
-    box-shadow:
-      0 30px 100px rgba(0, 0, 0, 0.65),
-      0 0 40px rgba(59, 130, 246, 0.08);
+/* Disable unnecessary animations for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #expertise article,
+  #expertise article * {
+    transition-duration: 0.01ms !important;
   }
 }

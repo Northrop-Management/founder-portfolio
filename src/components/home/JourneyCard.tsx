@@ -96,7 +96,7 @@ function ChapterVisual({
       <div className="absolute h-80 w-80 rounded-full bg-[#3B82F6]/15 blur-[90px]" />
 
       <div className="relative text-center">
-        <span className="block text-[clamp(3rem,6vw,6rem)] font-bold tracking-[-0.08em] text-white/90">
+        <span className="block whitespace-nowrap text-[clamp(2rem,4vw,4rem)] font-bold tracking-[-0.08em] text-white/90">
           NORTHROP
         </span>
 
@@ -152,7 +152,7 @@ export default function JourneyCard({
       {/* Card top */}
       <div className="relative z-10 flex items-center justify-between border-b border-white/10 px-7 py-6 md:px-12">
         <span className="text-xs font-medium uppercase tracking-[0.25em] text-white/50">
-          Chapter {chapter.number}
+          Professional Journey
         </span>
 
         <MoveUpRight size={18} className="text-white/50" />

@@ -1,15 +1,16 @@
 
 export const aboutData = {
-  label: "02 / ABOUT THE FOUNDER",
+  label: "02 / THE PERSPECTIVE",
 
-  heading: "The Vision Behind",
-  highlightedHeading: "Northrop.",
+  heading: "Independent Thinking.",
+  highlightedHeading: "Institutional Impact.",
 
   introduction:
-    "A leadership journey shaped by financial intelligence, strategic thinking, and a commitment to building lasting institutional value.",
+    "A perspective shaped by experience, guided by integrity, and driven by the ambition to build institutions that create lasting value.",
 
   description:
-    "With experience navigating complex business environments, the founder brings a perspective grounded in governance, financial clarity, and long-term decision-making.",
+    
+ "Ashish Chaudhary is a finance and advisory professional with over five years of experience in financial intelligence, transaction advisory, and risk consulting. He combines independent judgment with strategic clarity, believing that strong institutions are built through responsible ambition, transparent governance, and forward-thinking leadership.",
 
   image: "/images/founder-about-cutout.png",
 

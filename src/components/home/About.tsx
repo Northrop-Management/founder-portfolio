@@ -6,6 +6,7 @@ import {
   motion,
   useReducedMotion,
 } from "motion/react";
+import { ArrowDownRight } from "lucide-react";
 import { aboutData } from "@/data/about";
 
 export default function About() {
@@ -66,7 +67,7 @@ export default function About() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="max-w-xl text-4xl font-semibold leading-[1.1] tracking-tight md:text-6xl">
+            <h2 className="max-w-xl text-4xl font-semibold leading-[1.1] tracking-tight md:text-5xl xl:text-6xl">
               {aboutData.heading}
               <span className="block text-[#3B82F6]">
                 {aboutData.highlightedHeading}
@@ -80,6 +81,15 @@ export default function About() {
             <p className="mt-5 max-w-lg text-sm leading-8 text-[#A3A3A3]">
               {aboutData.description}
             </p>
+
+
+            <a
+              href="#journey"
+              className="mt-8 inline-flex items-center gap-3 rounded-full border border-[#3B82F6]/50 bg-[#3B82F6]/10 px-6 py-3 text-sm font-medium text-white transition-colors hover:border-[#60A5FA] hover:bg-[#3B82F6]/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60A5FA]"
+            >
+              Explore His Journey
+              <ArrowDownRight size={17} aria-hidden="true" />
+            </a>
 
           </motion.div>
 
@@ -103,7 +113,9 @@ export default function About() {
                 ease: "linear",
               }}
               className="absolute z-30 h-[350px] w-[350px] rounded-full border border-dashed border-[#3B82F6]/55 md:h-[500px] md:w-[500px]"
-            />
+            >
+              <span className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00D9FF] shadow-[0_0_20px_#00D9FF]" />
+            </motion.div>
 
             {/* Rotating inner ring */}
             <motion.div
