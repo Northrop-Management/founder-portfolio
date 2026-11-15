@@ -19,7 +19,7 @@ export default function LeadershipPhilosophy() {
     <section
       id="leadership-philosophy"
       aria-labelledby="philosophy-heading"
-      className="relative isolate overflow-hidden bg-[#050505] px-5 pt-8 pb-24 text-white md:px-10 md:pt-10 md:pb-32 lg:px-16"
+      className="relative isolate overflow-hidden bg-[#050505] px-5 pt-8 pb-12 text-white md:px-10 md:pt-10 md:pb-20 lg:px-16"
     >
       {/* Background glow */}
       <div className="pointer-events-none absolute left-[-15%] top-[15%] h-[600px] w-[600px] rounded-full bg-[#3B82F6]/[0.04] blur-[150px]" />

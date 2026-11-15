@@ -81,7 +81,7 @@ export default function ContactPage() {
       />
 
       {/* CENTER CONTENT */}
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1500px] flex-col items-center justify-center px-5 py-28 text-center md:px-10">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1500px] flex-col items-center justify-center px-5 py-16 text-center md:px-10 md:py-20">
 
         {/* SECTION LABEL */}
         <motion.div
