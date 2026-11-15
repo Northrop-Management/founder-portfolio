@@ -1,11 +1,12 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 
 import {
   motion,
+  useInView,
   useReducedMotion,
 } from "motion/react";
 
@@ -31,11 +32,14 @@ export default function PhilosophyCard({
   item,
   index,
 }: Props) {
+  const cardRef = useRef<HTMLElement>(null);
+  const cardVisible = useInView(cardRef, { amount: 0.1 });
   const [active, setActive] = useState(false);
   const reduceMotion = useReducedMotion();
 
   return (
     <motion.article
+      ref={cardRef}
       initial={
         reduceMotion
           ? false
@@ -80,10 +84,12 @@ export default function PhilosophyCard({
 
       {/* Interactive 3D object */}
       <div className="relative z-10 h-[210px] w-full sm:h-[230px] md:h-auto md:min-h-[400px] md:w-[42%] md:flex-none">
-        <Philosophy3D
-          type={item.object}
-          active={active}
-        />
+        {cardVisible && (
+          <Philosophy3D
+            type={item.object}
+            active={active}
+          />
+        )}
       </div>
 
       {/* Text */}

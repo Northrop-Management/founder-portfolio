@@ -82,11 +82,14 @@ export default function ImpactCard({
   item: ImpactItem;
   index: number;
 }) {
+  const cardRef = useRef<HTMLElement>(null);
+  const cardVisible = useInView(cardRef, { amount: 0.1 });
   const [hovered, setHovered] = useState(false);
   const reduceMotion = useReducedMotion();
 
   return (
     <motion.article
+      ref={cardRef}
       initial={{
         opacity: 0,
         y: reduceMotion ? 0 : 55,
@@ -144,9 +147,11 @@ export default function ImpactCard({
       </div>
 
       {/* Interactive 3D object */}
-      <div className="absolute bottom-0 right-0 z-10 h-[58%] w-[75%] md:h-[65%]">
-        <Impact3D type={item.object} active={hovered} />
-      </div>
+      {cardVisible && (
+        <div className="absolute bottom-0 right-0 z-10 h-[58%] w-[75%] md:h-[65%]">
+          <Impact3D type={item.object} active={hovered} />
+        </div>
+      )}
 
       {/* Bottom accent */}
       <div className="absolute bottom-7 left-7 z-20 flex items-center gap-3 md:left-10">

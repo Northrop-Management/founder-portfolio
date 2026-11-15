@@ -40,7 +40,7 @@ export default function LeadershipPhilosophy() {
             className="mb-10 flex items-center gap-4"
           >
             <span className="font-mono text-xs tracking-[0.2em] text-[#3B82F6]">
-              08 / LEADERSHIP PHILOSOPHY
+              07 / LEADERSHIP PHILOSOPHY
             </span>
 
             <span className="h-px w-10 bg-white/20" />

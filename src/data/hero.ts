@@ -1,6 +1,6 @@
 
 export const heroData = {
-  brand: "NORTHROP",
+  brand: "Ashish Chaudhary",
 
   label: "FOUNDER · NORTHROP MANAGEMENT",
 
@@ -8,7 +8,7 @@ export const heroData = {
     "Building Institutions.",
     "Shaping Decisions.",
     "Leading With Clarity.",
-    "Creating Lasting Impact.",
+    "Creating Impact.",
   ],
 
   description:

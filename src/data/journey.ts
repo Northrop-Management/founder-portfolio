@@ -78,9 +78,7 @@ export const journeyData = {
       description:
         "Northrop Management represents the next chapter — bringing experience, independent thinking, and a clear approach to complex business decisions into one advisory institution.",
       highlights: [
-        "The thinking behind Northrop Management",
-        "Clarity, governance and long-term value",
-        "Building trusted professional relationships",
+       
       ],
       visual: "northrop",
       accent: "#00D9FF",

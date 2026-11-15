@@ -6,8 +6,10 @@ import dynamic from "next/dynamic";
 
 import {
   motion,
+  useInView,
   useReducedMotion,
 } from "motion/react";
+import { useRef } from "react";
 import {
   ArrowUpRight,
   Mail,
@@ -26,6 +28,10 @@ const ContactRobot = dynamic(
 );
 
 export default function ContactPage() {
+  const contactRef = useRef<HTMLElement>(null);
+  const contactVisible = useInView(contactRef, {
+    margin: "200px",
+  });
   const reduceMotion = useReducedMotion();
 
   const initialAnimation = {
@@ -40,6 +46,7 @@ export default function ContactPage() {
 
   return (
     <main
+      ref={contactRef}
       id="contact"
       className="relative isolate min-h-[100svh] overflow-hidden bg-[#050505] text-white"
     >
@@ -53,7 +60,7 @@ export default function ContactPage() {
 
       {/* CENTER 3D ROBOT */}
       <div className="pointer-events-none absolute inset-0 z-[1] opacity-75 md:opacity-90">
-        <ContactRobot />
+        {contactVisible && <ContactRobot />}
       </div>
 
       {/* DARK OVERLAY */}
@@ -115,7 +122,7 @@ export default function ContactPage() {
             duration: 0.9,
             delay: 0.2,
           }}
-          className="max-w-[1100px] text-[clamp(3.2rem,8vw,8rem)] font-medium leading-[1.02] tracking-[-0.065em]"
+          className="max-w-[1100px] text-balance text-[clamp(2.4rem,8vw,8rem)] font-medium leading-[1.02] tracking-[-0.065em]"
         >
           {contactData.heading.first}
           <br />
@@ -149,20 +156,10 @@ export default function ContactPage() {
             duration: 0.8,
             delay: 0.55,
           }}
-          className="mt-11 flex flex-wrap items-center justify-center gap-5"
+          className="mt-8 flex flex-wrap items-center justify-center gap-4 md:mt-11 md:gap-5"
         >
           <motion.a
-            href={
-              contactData.email
-                ? `mailto:${contactData.email}`
-                : contactData.company.url
-            }
-            target={contactData.email ? undefined : "_blank"}
-            rel={
-              contactData.email
-                ? undefined
-                : "noopener noreferrer"
-            }
+            href={`mailto:${contactData.email}`}
             whileHover={reduceMotion ? undefined : { scale: 1.05 }}
             whileTap={reduceMotion ? undefined : { scale: 0.97 }}
             className="group inline-flex items-center gap-5 rounded-full bg-[#3B82F6] px-8 py-4 text-sm font-medium text-white shadow-[0_0_40px_rgba(59,130,246,0.2)] transition-colors duration-300 hover:bg-[#2563EB]"
@@ -200,7 +197,7 @@ export default function ContactPage() {
             duration: 1,
             delay: 0.8,
           }}
-          className="mt-20 flex flex-wrap items-center justify-center gap-7 border-t border-white/10 pt-7 md:gap-10"
+          className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 border-t border-white/10 pt-7 md:mt-20 md:gap-10"
         >
           {contactData.email && (
             <a

@@ -5,6 +5,8 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Float } from "@react-three/drei";
 import { useRef } from "react";
 import * as THREE from "three";
+import { useReducedMotion } from "motion/react";
+import useCanvasDpr from "./useCanvasDpr";
 
 type ObjectType =
   | "finance"
@@ -15,6 +17,10 @@ type ObjectType =
 interface Props {
   type: ObjectType;
   active: boolean;
+}
+
+interface AnimatedObjectProps extends Props {
+  reduceMotion: boolean;
 }
 
 function FinanceObject() {
@@ -145,11 +151,15 @@ function StructureObject() {
   );
 }
 
-function AnimatedObject({ type, active }: Props) {
+function AnimatedObject({
+  type,
+  active,
+  reduceMotion,
+}: AnimatedObjectProps) {
   const group = useRef<THREE.Group>(null);
 
   useFrame((state, delta) => {
-    if (!group.current) return;
+    if (reduceMotion || !group.current) return;
 
     const targetX = active ? state.pointer.y * 0.2 : 0;
     const targetY = active ? state.pointer.x * 0.3 : 0;
@@ -169,27 +179,41 @@ function AnimatedObject({ type, active }: Props) {
     );
   });
 
+  const model = (
+    <>
+      {type === "finance" && <FinanceObject />}
+      {type === "network" && <NetworkObject />}
+      {type === "globe" && <GlobeObject />}
+      {type === "structure" && <StructureObject />}
+    </>
+  );
+
   return (
     <group ref={group}>
-      <Float
-        speed={1.2}
-        rotationIntensity={0.12}
-        floatIntensity={0.25}
-      >
-        {type === "finance" && <FinanceObject />}
-        {type === "network" && <NetworkObject />}
-        {type === "globe" && <GlobeObject />}
-        {type === "structure" && <StructureObject />}
-      </Float>
+      {reduceMotion ? (
+        model
+      ) : (
+        <Float
+          speed={1.2}
+          rotationIntensity={0.12}
+          floatIntensity={0.25}
+        >
+          {model}
+        </Float>
+      )}
     </group>
   );
 }
 
 export default function Impact3D({ type, active }: Props) {
+  const reduceMotion = useReducedMotion();
+  const dpr = useCanvasDpr();
+
   return (
     <Canvas
+      frameloop={reduceMotion ? "demand" : "always"}
       camera={{ position: [0, 0, 5], fov: 40 }}
-      dpr={[1, 1.5]}
+      dpr={dpr}
       gl={{ alpha: true, antialias: true }}
       style={{ width: "100%", height: "100%" }}
     >
@@ -205,7 +229,11 @@ export default function Impact3D({ type, active }: Props) {
         color="#3B82F6"
       />
 
-      <AnimatedObject type={type} active={active} />
+      <AnimatedObject
+        type={type}
+        active={active}
+        reduceMotion={Boolean(reduceMotion)}
+      />
     </Canvas>
   );
 }

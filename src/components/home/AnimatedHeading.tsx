@@ -56,7 +56,7 @@ export default function AnimatedHeading({
             duration: reduceMotion ? 0.1 : 0.45,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="w-full text-center text-[clamp(3.2rem,9vw,9.5rem)] font-black leading-[0.95] tracking-[-0.075em] text-white [text-shadow:0_2px_28px_rgba(255,255,255,0.16)]"
+          className="w-full text-balance text-center text-[clamp(2.6rem,9vw,9.5rem)] font-black leading-[0.95] tracking-[-0.075em] text-white [text-shadow:0_2px_28px_rgba(255,255,255,0.16)]"
         >
           {headings[index]}
         </motion.h1>

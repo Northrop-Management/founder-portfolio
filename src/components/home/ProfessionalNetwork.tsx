@@ -90,7 +90,7 @@ export default function ProfessionalNetwork() {
                 uppercase tracking-[0.22em]
                 text-[#60A5FA]"
             >
-              06 / THE PROFESSIONAL NETWORK
+              03 / THE PROFESSIONAL NETWORK
             </span>
 
             <span className="h-px w-10 bg-[#3B82F6]/60" />
@@ -237,10 +237,10 @@ function CompanyCard({
         duration: 0.4,
         ease: "easeOut",
       }}
-      className="group relative flex min-h-[430px]
+      className="group relative flex min-h-[340px]
         flex-col items-center overflow-hidden
         rounded-[22px] bg-[#0B1120]/65
-        px-7 py-12 text-center
+        px-7 py-8 text-center
         md:px-6 lg:px-10"
     >
       {/* Hover background lighting */}
@@ -254,25 +254,15 @@ function CompanyCard({
           group-hover:bg-[#3B82F6]/[0.12]"
       />
 
-      {/* Large subtle background number */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute
-          right-5 top-5 font-mono text-[80px]
-          font-bold leading-none text-white/[0.025]"
-      >
-        0{index + 1}
-      </span>
-
       {/* LOGO AREA */}
       <div
         aria-hidden="true"
-        className="relative z-10 mb-10 flex
-          h-[115px] w-full items-center
+        className="relative z-10 mb-6 flex
+          h-[88px] w-full items-center
           justify-center"
       >
         <div
-          className="flex h-20 w-20 items-center
+          className="flex h-16 w-16 items-center
             justify-center rounded-2xl border
             border-[#60A5FA]/20 bg-[#3B82F6]/10
             text-[#60A5FA] shadow-[0_0_40px_rgba(59,130,246,0.12)]
@@ -282,7 +272,7 @@ function CompanyCard({
         >
           <CompanyIcon
             aria-hidden="true"
-            size={40}
+            size={32}
             strokeWidth={1.5}
           />
         </div>
@@ -309,8 +299,8 @@ function CompanyCard({
 
       {/* DESCRIPTION */}
       <p
-        className="relative z-10 mt-6 max-w-[320px]
-          text-sm leading-7 text-[#A3A3A3]"
+        className="relative z-10 mt-4 max-w-[320px]
+          text-sm leading-6 text-[#A3A3A3]"
       >
         {company.description}
       </p>
@@ -318,7 +308,7 @@ function CompanyCard({
       {/* Decorative bottom line */}
       <div
         aria-hidden="true"
-        className="relative z-10 mt-auto pt-10"
+        className="relative z-10 mt-auto pt-6"
       >
         <div
           className="mx-auto h-px w-12 bg-[#3B82F6]/40

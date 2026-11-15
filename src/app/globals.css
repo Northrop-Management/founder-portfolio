@@ -47,40 +47,77 @@ body {
 .journey-stack-panel {
   position: sticky;
 
-  top: calc(28px + var(--stack-index) * 22px);
+  top: 0;
 
   margin-bottom: 18vh;
 
   transform-origin: top center;
+  display: flex;
+  align-items: flex-start;
+  left: 0;
+  width: var(--journey-viewport-width, 100%);
+  margin-left: var(--journey-panel-negative-left, 0px);
+  padding-inline: 2rem;
+  box-sizing: border-box;
+  min-height: 100svh;
+  background: #050505;
+}
+
+.journey-stack-panel-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  margin-top: calc(28px + var(--stack-index) * 22px);
 }
 
 /* Keep panels visible during stacking */
-.journey-stack-panel > article {
+.journey-stack-panel-content > article {
   aspect-ratio: 3 / 2;
   min-height: min(600px, 78svh);
   max-height: 600px;
 }
 
-/* Tablet */
-@media (max-width: 1024px) {
-  .journey-stack-panel {
-    top: calc(20px + var(--stack-index) * 16px);
-    margin-bottom: 14vh;
-  }
-}
-
-/* Mobile */
-@media (max-width: 767px) {
+/* Tablet uses a simple card flow; mobile restores the compact card stack. */
+@media (max-width: 1023px) {
   .journey-stack-panel {
     position: relative;
     top: auto;
     margin-bottom: 24px;
+    display: block;
+    min-height: auto;
   }
 
-  .journey-stack-panel > article {
+  .journey-stack-panel-content {
+    margin-top: 0;
+  }
+
+  .journey-stack-panel-content > article {
     aspect-ratio: auto;
     min-height: auto;
     max-height: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .journey-stack-panel {
+    position: sticky;
+    top: 0;
+    margin-bottom: 14vh;
+    display: flex;
+    min-height: 100svh;
+    padding-inline: 1rem;
+  }
+
+  .journey-stack-panel-content {
+    margin-top: calc(12px + var(--stack-index) * 12px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .journey-stack-panel {
+    padding-inline: 0;
   }
 }
 

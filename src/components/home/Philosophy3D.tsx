@@ -7,23 +7,30 @@ import {
   Float,
   MeshTransmissionMaterial,
 } from "@react-three/drei";
+import { useReducedMotion } from "motion/react";
 import * as THREE from "three";
 
 import type { PhilosophyObject } from "@/data/philosophy";
+import useCanvasDpr from "./useCanvasDpr";
 
 interface Props {
   type: PhilosophyObject;
   active: boolean;
 }
 
+interface ObjectModelProps extends Props {
+  reduceMotion: boolean;
+}
+
 function ObjectModel({
   type,
   active,
-}: Props) {
+  reduceMotion,
+}: ObjectModelProps) {
   const group = useRef<THREE.Group>(null);
 
   useFrame((state, delta) => {
-    if (!group) return;
+    if (reduceMotion || !group) return;
 
     const object = group.current;
     if (!object) return;
@@ -56,13 +63,8 @@ function ObjectModel({
   const blue = "#3B82F6";
   const cyan = "#00D9FF";
 
-  return (
-    <group ref={group}>
-      <Float
-        speed={1.4}
-        rotationIntensity={0.15}
-        floatIntensity={0.35}
-      >
+  const model = (
+    <>
         {/* 01: Floating layered cubes */}
         {type === "layers" && (
           <group rotation={[0.3, -0.4, 0]}>
@@ -222,7 +224,22 @@ function ObjectModel({
             )}
           </group>
         )}
-      </Float>
+    </>
+  );
+
+  return (
+    <group ref={group}>
+      {reduceMotion ? (
+        model
+      ) : (
+        <Float
+          speed={1.4}
+          rotationIntensity={0.15}
+          floatIntensity={0.35}
+        >
+          {model}
+        </Float>
+      )}
     </group>
   );
 }
@@ -231,10 +248,14 @@ export default function Philosophy3D({
   type,
   active,
 }: Props) {
+  const reduceMotion = useReducedMotion();
+  const dpr = useCanvasDpr();
+
   return (
     <div className="h-full w-full">
       <Canvas
-        dpr={[1, 1.5]}
+        frameloop={reduceMotion ? "demand" : "always"}
+        dpr={dpr}
         camera={{
           position: [0, 0, 5],
           fov: 40,
@@ -262,6 +283,7 @@ export default function Philosophy3D({
         <ObjectModel
           type={type}
           active={active}
+          reduceMotion={Boolean(reduceMotion)}
         />
       </Canvas>
     </div>

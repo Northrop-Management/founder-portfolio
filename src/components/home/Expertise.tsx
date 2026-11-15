@@ -18,7 +18,7 @@ export default function Expertise() {
     <section
       id="expertise"
       aria-labelledby="expertise-heading"
-      className="relative isolate bg-[#050505] px-5 pt-24 pb-12 text-white md:px-10 md:pt-32 md:pb-16 lg:px-16"
+      className="relative isolate overflow-x-clip bg-[#050505] px-5 pt-24 pb-12 text-white md:px-10 md:pt-32 md:pb-16 lg:px-16"
     >
       {/* Very subtle background lighting */}
       <div className="pointer-events-none absolute left-0 top-0 h-[600px] w-[500px] rounded-full bg-[#3B82F6]/[0.035] blur-[140px]" />

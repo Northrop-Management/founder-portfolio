@@ -23,9 +23,9 @@ export default function HomePage() {
 
         {/* 02 - About Section */}
         <About />
-
-        {/* 03 - Professional Journey */}
-        <Journey />
+<ProfessionalNetwork/>
+            {/* 03 - Professional Journey <Journey />}
+        
 
         {/* 04 - The Impact */}
         <Impact />
@@ -33,8 +33,7 @@ export default function HomePage() {
         {/* 05 - The Expertise */}
         <Expertise />
 
-        {/* 06 - The Northrop Story */}
-        <ProfessionalNetwork />
+        
 
         {/* 07 - Selected Engagements */}
         <SelectedEngagements />

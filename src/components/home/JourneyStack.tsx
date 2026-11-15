@@ -54,15 +54,64 @@ export default function JourneyStack() {
     };
   }, []);
 
+  useEffect(() => {
+    const mobileViewport = window.matchMedia("(max-width: 767px)");
+
+    const syncNorthropCardHeight = () => {
+      const viewportWidth = document.documentElement.clientWidth;
+      stackRef.current?.style.setProperty(
+        "--journey-viewport-width",
+        `${viewportWidth}px`
+      );
+      const cardColumn = stackRef.current?.querySelector(
+        ".journey-stack-panel"
+      )?.parentElement;
+      const cardColumnLeft = cardColumn?.getBoundingClientRect().left ?? 0;
+      stackRef.current?.style.setProperty(
+        "--journey-panel-negative-left",
+        `${-cardColumnLeft}px`
+      );
+
+      const cards =
+        stackRef.current?.querySelectorAll<HTMLElement>(
+          ".journey-stack-panel-content > article"
+        );
+      const thirdCard = cards?.[2];
+      const fourthCard = cards?.[3];
+
+      if (!thirdCard || !fourthCard) return;
+
+      fourthCard.style.minHeight = mobileViewport.matches
+        ? `${thirdCard.getBoundingClientRect().height}px`
+        : "";
+    };
+
+    syncNorthropCardHeight();
+
+    const cards =
+      stackRef.current?.querySelectorAll<HTMLElement>(
+        ".journey-stack-panel-content > article"
+      );
+    const observer = new ResizeObserver(syncNorthropCardHeight);
+
+    if (cards?.[2]) observer.observe(cards[2]);
+    window.addEventListener("resize", syncNorthropCardHeight);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", syncNorthropCardHeight);
+    };
+  }, []);
+
   return (
     <div
       ref={stackRef}
-      className="journey-stack relative z-10 mx-auto w-full max-w-[1360px] px-4 pb-32 md:px-8 xl:px-0"
+      className="journey-stack relative z-10 mx-auto w-full max-w-[1460px] px-4 pb-32 md:px-8 xl:px-0"
     >
-      <div className="grid items-start gap-4 xl:grid-cols-[140px_minmax(0,1fr)_140px] xl:gap-10">
+      <div className="grid items-start gap-4 xl:grid-cols-[140px_minmax(0,1fr)_140px] xl:gap-8">
         <aside
           aria-label="Current journey chapter"
-          className="sticky top-4 z-30 flex items-center justify-between gap-6 rounded-xl border border-white/10 bg-[#050505]/90 px-4 py-3 text-white/45 backdrop-blur-md xl:top-[42vh] xl:block xl:rounded-none xl:border-0 xl:bg-transparent xl:px-0 xl:py-0 xl:backdrop-blur-none"
+          className="relative z-30 flex items-center justify-between gap-6 rounded-xl border border-white/10 bg-[#050505]/90 px-4 py-3 text-white/45 backdrop-blur-md xl:sticky xl:top-[42vh] xl:block xl:rounded-none xl:border-0 xl:bg-transparent xl:px-0 xl:py-0 xl:backdrop-blur-none"
         >
           <div>
             <span className="font-mono text-[10px] uppercase tracking-[0.25em]">
@@ -93,14 +142,16 @@ export default function JourneyStack() {
                 ["--stack-index" as string]: index,
               }}
             >
-              <JourneyCard chapter={chapter} index={index} />
+              <div className="journey-stack-panel-content">
+                <JourneyCard chapter={chapter} index={index} />
+              </div>
             </div>
           ))}
         </div>
 
         <aside
           aria-label="Current journey stage"
-          className="sticky top-[42vh] hidden self-start text-white/45 xl:block"
+          className="sticky top-[42vh] z-30 hidden self-start text-white/45 xl:block"
         >
           <span className="font-mono text-[10px] uppercase tracking-[0.25em]">
             Stage

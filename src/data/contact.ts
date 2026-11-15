@@ -1,6 +1,6 @@
 
 export const contactData = {
-  eyebrow: "09 / THE CONVERSATION",
+  eyebrow: "08 / THE CONVERSATION",
 
   subtitle: "INDEPENDENT THINKING. MEANINGFUL CONNECTIONS.",
 

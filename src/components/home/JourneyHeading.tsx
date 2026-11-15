@@ -12,7 +12,7 @@ export default function JourneyHeading() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="sticky top-0 z-0 flex min-h-[85svh] flex-col items-center justify-center overflow-hidden px-4 py-16 text-center">
+    <div className="sticky top-0 z-0 flex min-h-[65svh] flex-col items-center justify-center overflow-hidden px-4 py-12 text-center md:min-h-[85svh] md:py-16">
 
       {/* Small section label */}
       <motion.p
@@ -45,11 +45,11 @@ export default function JourneyHeading() {
           }}
           className="font-extrabold leading-[0.83] tracking-[-0.09em] text-[#F5F5F5]"
         >
-          <span className="block text-[clamp(5rem,16vw,17rem)]">
+          <span className="block text-[clamp(4rem,16vw,17rem)]">
             THE
           </span>
 
-          <span className="mt-2 block text-[clamp(3.6rem,12vw,13rem)]">
+          <span className="mt-2 block text-[clamp(2.8rem,12vw,13rem)]">
             JOURNEY
             <span className="text-[#3B82F6]">.</span>
           </span>

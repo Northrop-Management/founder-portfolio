@@ -118,7 +118,7 @@ export default function JourneyCard({
 
   return (
     <article
-      className="relative flex min-h-[560px] flex-col overflow-hidden rounded-[28px] border border-white/10 shadow-[0_25px_80px_rgba(0,0,0,0.5)] lg:min-h-[620px]"
+      className="relative mx-auto flex min-h-[560px] w-full max-w-[1200px] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#0b1727]/95 shadow-[0_25px_80px_rgba(0,0,0,0.5)] ring-1 ring-white/5 backdrop-blur-sm lg:min-h-[620px]"
       style={{
         backgroundColor: chapter.background,
       }}
@@ -143,25 +143,22 @@ export default function JourneyCard({
         />
       )}
 
-      {/* Background lighting */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(59,130,246,0.18),transparent_32%),radial-gradient(circle_at_80%_30%,rgba(148,163,184,0.12),transparent_30%)]" />
+
       <div
         className="pointer-events-none absolute right-0 top-0 h-[500px] w-[500px] rounded-full opacity-20 blur-[120px]"
         style={{ backgroundColor: chapter.accent }}
       />
 
-      {/* Card top */}
-      <div className="relative z-10 flex items-center justify-between border-b border-white/10 px-7 py-6 md:px-12">
-        <span className="text-xs font-medium uppercase tracking-[0.25em] text-white/50">
+      <div className="relative z-10 flex items-center justify-between border-b border-white/10 px-7 py-6 md:px-10 lg:px-12">
+        <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-white/55 md:text-xs">
           Professional Journey
         </span>
 
         <MoveUpRight size={18} className="text-white/50" />
       </div>
 
-      {/* Card content */}
-      <div className="relative z-10 grid flex-1 grid-cols-1 items-center gap-6 px-7 py-10 md:px-12 lg:grid-cols-2 lg:gap-12 lg:py-14">
-
-        {/* Left */}
+      <div className="relative z-10 grid flex-1 grid-cols-1 items-center gap-6 px-7 py-10 md:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-12 lg:py-14">
         <motion.div
           initial={{ opacity: 0, y: reduceMotion ? 0 : 45 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -173,26 +170,37 @@ export default function JourneyCard({
           className="max-w-xl"
         >
           <p
-            className="mb-6 text-xs font-medium uppercase tracking-[0.3em]"
+            className="mb-6 text-[10px] font-medium uppercase tracking-[0.3em] md:text-xs"
             style={{ color: chapter.accent }}
           >
             {chapter.label}
           </p>
 
-          <h3 className="text-4xl font-semibold leading-[1.05] tracking-[-0.05em] text-[#F5F5F5] md:text-5xl xl:text-6xl">
+          <h3 className="text-4xl font-semibold leading-[0.95] tracking-[-0.06em] text-[#F5F5F5] md:text-5xl xl:text-[5rem]">
             {chapter.heading}
           </h3>
 
-          <p className="mt-7 max-w-lg text-sm leading-8 text-[#A3A3A3] md:text-base">
+          <p
+            className={`max-w-lg text-sm text-[#D1D5DB]/80 md:text-base ${
+              chapter.visual === "northrop"
+                ? "mt-5 leading-7"
+                : "mt-7 leading-8"
+            }`}
+          >
             {chapter.description}
           </p>
 
-          {/* Highlights */}
-          <div className="mt-8 space-y-3">
+          <div
+            className={
+              chapter.visual === "northrop"
+                ? "mt-3 space-y-2"
+                : "mt-8 space-y-3"
+            }
+          >
             {chapter.highlights.map((highlight) => (
               <div
                 key={highlight}
-                className="flex items-start gap-3 text-sm text-white/70"
+                className="flex items-start gap-3 text-sm text-white/75"
               >
                 <span
                   className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
@@ -208,7 +216,7 @@ export default function JourneyCard({
               href="https://northropindia.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-10 inline-flex items-center gap-3 border-b border-[#00D9FF] pb-2 text-sm text-white transition-colors hover:text-[#00D9FF]"
+              className="mt-1 inline-flex items-center gap-3 border-b border-[#00D9FF] pb-2 text-sm text-white transition-colors hover:text-[#00D9FF]"
             >
               Discover Northrop
               <ArrowUpRight size={17} />
@@ -216,7 +224,6 @@ export default function JourneyCard({
           )}
         </motion.div>
 
-        {/* Right visual */}
         <div className="relative hidden h-full min-h-[350px] lg:block">
           <ChapterVisual chapter={chapter} />
         </div>

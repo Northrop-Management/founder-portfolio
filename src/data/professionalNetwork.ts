@@ -13,7 +13,7 @@ export const companies: Company[] = [
     name: "Northrop Management Private Limited",
     category: "Advisory & Consulting",
     description:
-      "An advisory firm delivering financial intelligence, assurance, transaction advisory, risk consulting, and governance solutions to organizations across India.",
+      "Financial intelligence, assurance, transaction advisory, risk, and governance solutions across India.",
     logo: "/images/companies/northrop-management.png",
     initials: "NM",
   },
@@ -22,7 +22,7 @@ export const companies: Company[] = [
     name: "The Northrop Research Foundation",
     category: "Research Foundation",
     description:
-      "A distinct entity within the Northrop ecosystem, contributing to a broader institutional vision built around knowledge and long-term value.",
+      "Advancing knowledge and long-term value through research-led initiatives.",
     logo: "/images/companies/northrop-foundation.png",
     initials: "NR",
   },
@@ -31,7 +31,7 @@ export const companies: Company[] = [
     name: "Northrop LLP",
     category: "Limited Liability Partnership",
     description:
-      "A separate professional entity within the Northrop ecosystem, reflecting its evolving institutional structure and long-term ambitions.",
+      "A distinct professional entity supporting Northrop's evolving institutional vision.",
     logo: "/images/companies/northrop-llp.png",
     initials: "NL",
   },

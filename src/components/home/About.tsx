@@ -15,7 +15,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative z-20 min-h-screen overflow-hidden rounded-t-[28px] border-t border-white/10 bg-black px-5 py-20 text-white shadow-[0_-25px_90px_rgba(0,0,0,0.65)] md:px-12 md:py-28 lg:px-20"
+      className="relative z-20 min-h-screen overflow-hidden rounded-t-[28px] border-t border-white/10 bg-black px-5 pt-20 pb-12 text-white shadow-[0_-25px_90px_rgba(0,0,0,0.65)] md:px-12 md:py-28 lg:px-20"
     >
       <motion.div
         aria-hidden="true"
@@ -58,7 +58,7 @@ export default function About() {
         </motion.p>
 
         {/* Main two-column layout */}
-        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
+        <div className="grid grid-cols-1 items-center gap-12 md:gap-16 lg:grid-cols-2">
 
           {/* Left content */}
           <motion.div
@@ -67,7 +67,7 @@ export default function About() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="max-w-xl text-4xl font-semibold leading-[1.1] tracking-tight md:text-5xl xl:text-6xl">
+            <h2 className="max-w-xl text-[clamp(1.75rem,8vw,3rem)] font-semibold leading-[1.1] tracking-tight md:text-5xl xl:text-6xl">
               {aboutData.heading}
               <span className="block text-[#3B82F6]">
                 {aboutData.highlightedHeading}
@@ -84,22 +84,22 @@ export default function About() {
 
 
             <a
-              href="#journey"
-              className="mt-8 inline-flex items-center gap-3 rounded-full border border-[#3B82F6]/50 bg-[#3B82F6]/10 px-6 py-3 text-sm font-medium text-white transition-colors hover:border-[#60A5FA] hover:bg-[#3B82F6]/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60A5FA]"
+              href="#professional-network"
+              className="mt-8 inline-flex min-h-11 items-center gap-3 rounded-full border border-[#3B82F6]/50 bg-[#3B82F6]/10 px-6 py-3 text-sm font-medium text-white transition-colors hover:border-[#60A5FA] hover:bg-[#3B82F6]/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60A5FA]"
             >
-              Explore His Journey
+              Explore Northrop
               <ArrowDownRight size={17} aria-hidden="true" />
             </a>
 
           </motion.div>
 
           {/* Right founder portrait */}
-          <div className="relative flex min-h-[500px] items-center justify-center md:min-h-[680px]">
+          <div className="relative flex min-h-[340px] items-center justify-center sm:min-h-[420px] md:min-h-[560px] lg:min-h-[680px]">
             <motion.div
               aria-hidden="true"
               animate={reduceMotion ? {} : { opacity: [0.45, 0.85, 0.45], scale: [0.92, 1.08, 0.92] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-              className="pointer-events-none absolute z-0 h-[340px] w-[340px] rounded-full bg-[#3B82F6]/25 blur-[100px] md:h-[500px] md:w-[500px]"
+              className="pointer-events-none absolute z-0 h-[260px] w-[260px] rounded-full bg-[#3B82F6]/25 blur-[85px] sm:h-[320px] sm:w-[320px] md:h-[500px] md:w-[500px] md:blur-[100px]"
             />
 
             {/* Rotating outer ring */}
@@ -112,7 +112,7 @@ export default function About() {
                 repeat: Infinity,
                 ease: "linear",
               }}
-              className="absolute z-30 h-[350px] w-[350px] rounded-full border border-dashed border-[#3B82F6]/55 md:h-[500px] md:w-[500px]"
+              className="absolute z-30 h-[250px] w-[250px] rounded-full border border-dashed border-[#3B82F6]/55 sm:h-[300px] sm:w-[300px] md:h-[500px] md:w-[500px]"
             >
               <span className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00D9FF] shadow-[0_0_20px_#00D9FF]" />
             </motion.div>
@@ -127,12 +127,12 @@ export default function About() {
                 repeat: Infinity,
                 ease: "linear",
               }}
-              className="absolute z-30 h-[315px] w-[315px] rounded-full border border-[#3B82F6]/50 shadow-[0_0_30px_rgba(59,130,246,0.18)] md:h-[455px] md:w-[455px]"
+              className="absolute z-30 h-[225px] w-[225px] rounded-full border border-[#3B82F6]/50 shadow-[0_0_30px_rgba(59,130,246,0.18)] sm:h-[270px] sm:w-[270px] md:h-[455px] md:w-[455px]"
             >
               <span className="absolute left-1/2 top-0 h-2 w-2 rounded-full bg-[#3B82F6] shadow-[0_0_20px_#3B82F6]" />
             </motion.div>
 
-            <div className="pointer-events-none absolute z-20 h-[285px] w-[285px] rounded-full border border-[#3B82F6]/35 bg-[radial-gradient(circle_at_35%_30%,rgba(59,130,246,0.2),rgba(4,12,25,0.12)_62%,transparent_100%)] shadow-[inset_0_0_55px_rgba(59,130,246,0.12)] md:h-[410px] md:w-[410px]" />
+            <div className="pointer-events-none absolute z-20 h-[205px] w-[205px] rounded-full border border-[#3B82F6]/35 bg-[radial-gradient(circle_at_35%_30%,rgba(59,130,246,0.2),rgba(4,12,25,0.12)_62%,transparent_100%)] shadow-[inset_0_0_55px_rgba(59,130,246,0.12)] sm:h-[245px] sm:w-[245px] md:h-[410px] md:w-[410px]" />
 
             {/* Founder image */}
             <motion.div
@@ -146,13 +146,13 @@ export default function About() {
               }}
               viewport={{ once: true }}
               transition={{ duration: 1 }}
-              className="relative z-20 h-[285px] w-[285px] -translate-y-6 overflow-hidden rounded-full md:h-[410px] md:w-[410px] md:-translate-y-8"
+              className="relative z-20 h-[205px] w-[205px] -translate-y-4 overflow-hidden rounded-full sm:h-[245px] sm:w-[245px] md:h-[410px] md:w-[410px] md:-translate-y-8"
             >
               <Image
                 src={aboutData.image}
                 alt="Founder of Northrop Management"
                 fill
-                sizes="(max-width: 768px) 285px, 410px"
+                sizes="(max-width: 639px) 205px, (max-width: 767px) 245px, 410px"
                 className="object-cover object-center"
               />
             </motion.div>
