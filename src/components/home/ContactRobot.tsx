@@ -41,7 +41,7 @@ function RobotModel({
       <Center>
         <primitive
           object={scene}
-          scale={0.07}
+          scale={0.06}
         />
       </Center>
     </group>
@@ -87,28 +87,28 @@ export default function ContactRobot() {
         }}
       >
         {/* Ambient lighting */}
-        <ambientLight intensity={1.2} />
+        <ambientLight intensity={0.55} color="#AAB2BF" />
 
         {/* Main white light */}
         <directionalLight
           position={[3, 5, 5]}
-          intensity={3}
-          color="#FFFFFF"
+          intensity={0.8}
+          color="#C4CAD3"
         />
 
         {/* Electric blue light */}
         <pointLight
           position={[-3, 2, 3]}
-          color="#3B82F6"
-          intensity={15}
+          color="#7B8798"
+          intensity={3.5}
           distance={12}
         />
 
         {/* Cyan rim light */}
         <pointLight
           position={[3, -2, -2]}
-          color="#00D9FF"
-          intensity={10}
+          color="#8C96A4"
+          intensity={2.5}
           distance={12}
         />
 

@@ -1,6 +1,6 @@
 
 export const contactData = {
-  eyebrow: "08 / THE CONVERSATION",
+  eyebrow: "07 / THE CONVERSATION",
 
   subtitle: "INDEPENDENT THINKING. MEANINGFUL CONNECTIONS.",
 
@@ -21,6 +21,7 @@ export const contactData = {
   company: {
     name: "Northrop Management",
     url: "https://northropindia.com",
+    ctaLabel: "Explore Northrop",
   },
 
   footer: "Independent Thinking. Lasting Impact.",

@@ -1,13 +1,12 @@
 
 "use client";
 
-import { useState } from "react";
 import {
-  AnimatePresence,
   motion,
   useReducedMotion,
 } from "motion/react";
-import { ArrowDown, Menu, X } from "lucide-react";
+import { ArrowDown } from "lucide-react";
+import Link from "next/link";
 
 import AnimatedHeading from "./AnimatedHeading";
 import PortraitParallax from "./PortraitParallax";
@@ -15,20 +14,24 @@ import { heroData } from "@/data/hero";
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const navigationItems = [
-    { href: "#about", label: "About" },
-    { href: "#impact", label: "Impact" },
-    { href: "#expertise", label: "Expertise" },
-    { href: "#professional-network", label: "Northrop Story" },
-    { href: "#selected-engagements", label: "Selected Engagements" },
-    { href: "#leadership-philosophy", label: "Leadership Philosophy" },
-    { href: "#contact", label: "Contact" },
-  ];
 
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-black text-white">
+      <header className="relative z-30 flex items-center justify-between px-6 py-5 md:px-12 md:py-7 lg:px-20">
+        <Link
+          href="/"
+          className="flex items-center gap-3 text-sm font-semibold tracking-[0.04em] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60A5FA]"
+        >
+          <span aria-hidden="true" className="h-2.5 w-2.5 bg-[#3B82F6]" />
+          {heroData.brand}
+        </Link>
+        <Link
+          href="/contact"
+          className="inline-flex min-h-10 items-center rounded-full border border-[#60A5FA]/50 bg-[#3B82F6]/15 px-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-[#60A5FA] hover:bg-[#3B82F6]/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60A5FA]"
+        >
+          Connect
+        </Link>
+      </header>
 
       {/* Founder portrait */}
       <PortraitParallax image={heroData.portrait} />
@@ -65,65 +68,6 @@ export default function Hero() {
         }}
         className="pointer-events-none absolute inset-0 z-[2]"
       />
-
-      {/* Navbar */}
-      <header
-        className="relative z-30 flex items-center justify-between px-6 py-5 md:px-12 md:py-7 lg:px-20"
-        onKeyDown={(event) => {
-          if (event.key === "Escape") setMenuOpen(false);
-        }}
-      >
-        <div className="flex items-center gap-3">
-          <span className="h-3 w-3 bg-[#3B82F6]" />
-
-          <span className="text-sm font-semibold tracking-[0.08em]">
-            {heroData.brand}
-          </span>
-        </div>
-
-        <a
-          href="#contact"
-          className="inline-flex min-h-10 items-center rounded-full border border-[#60A5FA]/50 bg-[#3B82F6]/15 px-5 text-xs font-medium uppercase tracking-[0.16em] text-white transition-colors hover:border-[#60A5FA] hover:bg-[#3B82F6]/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60A5FA]"
-        >
-          Connect
-        </a>
-
-        <button
-          type="button"
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/15 bg-black/45 text-white/80 transition-colors hover:border-[#60A5FA] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60A5FA] md:hidden"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X size={19} /> : <Menu size={19} />}
-        </button>
-
-        <AnimatePresence>
-          {menuOpen && (
-            <motion.nav
-              id="mobile-navigation"
-              aria-label="Main navigation"
-              initial={reduceMotion ? false : { opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-              transition={{ duration: reduceMotion ? 0.1 : 0.2 }}
-              className="absolute right-6 top-[calc(100%-0.5rem)] z-40 max-h-[calc(100svh-7rem)] w-[min(20rem,calc(100vw-3rem))] overflow-y-auto rounded-2xl border border-white/10 bg-[#080B12]/95 p-3 shadow-[0_20px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl md:hidden"
-            >
-              {navigationItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex min-h-11 items-center rounded-xl px-4 py-2 text-sm text-white/75 transition-colors hover:bg-white/[0.06] hover:text-[#93C5FD] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#60A5FA]"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </motion.nav>
-          )}
-        </AnimatePresence>
-      </header>
 
       {/* Main hero */}
       <div className="pointer-events-none relative z-20 flex flex-1 flex-col items-center justify-center px-5 text-center">

@@ -28,7 +28,7 @@ body {
 }
 
 body {
-  background: #050505;
+  background: #08090C;
 }
 
 ::selection {
@@ -141,5 +141,27 @@ body {
   #expertise article,
   #expertise article * {
     transition-duration: 0.01ms !important;
+  }
+}
+
+.opinions-hero-background {
+  transform: scale(1.04);
+  transform-origin: center;
+  animation: opinions-hero-zoom 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes opinions-hero-zoom {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.13);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opinions-hero-background {
+    animation: none;
   }
 }

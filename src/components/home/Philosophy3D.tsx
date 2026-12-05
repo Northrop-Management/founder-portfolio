@@ -1,25 +1,160 @@
-
 "use client";
 
 import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import {
-  Float,
-  MeshTransmissionMaterial,
-} from "@react-three/drei";
+import { Float } from "@react-three/drei";
 import { useReducedMotion } from "motion/react";
 import * as THREE from "three";
 
-import type { PhilosophyObject } from "@/data/philosophy";
+import type { PhilosophyObjectType } from "@/data/philosophy.data";
 import useCanvasDpr from "./useCanvasDpr";
 
 interface Props {
-  type: PhilosophyObject;
+  type: PhilosophyObjectType;
   active: boolean;
 }
 
 interface ObjectModelProps extends Props {
   reduceMotion: boolean;
+}
+
+const chessKingProfile = [
+  new THREE.Vector2(0, -0.78),
+  new THREE.Vector2(0.42, -0.78),
+  new THREE.Vector2(0.34, -0.64),
+  new THREE.Vector2(0.26, -0.42),
+  new THREE.Vector2(0.2, -0.1),
+  new THREE.Vector2(0.31, 0.04),
+  new THREE.Vector2(0.26, 0.16),
+  new THREE.Vector2(0.17, 0.28),
+  new THREE.Vector2(0.25, 0.4),
+  new THREE.Vector2(0.13, 0.54),
+  new THREE.Vector2(0.13, 0.78),
+  new THREE.Vector2(0.27, 0.82),
+  new THREE.Vector2(0.27, 0.92),
+  new THREE.Vector2(0, 0.92),
+];
+
+const pawnProfile = [
+  new THREE.Vector2(0, -0.45),
+  new THREE.Vector2(0.22, -0.45),
+  new THREE.Vector2(0.17, -0.3),
+  new THREE.Vector2(0.12, -0.08),
+  new THREE.Vector2(0.2, 0.04),
+  new THREE.Vector2(0.16, 0.14),
+  new THREE.Vector2(0.23, 0.22),
+  new THREE.Vector2(0.14, 0.3),
+  new THREE.Vector2(0, 0.3),
+];
+
+function ChessPiece({
+  king = false,
+  position,
+}: {
+  king?: boolean;
+  position: [number, number, number];
+}) {
+  return (
+    <mesh position={position} castShadow>
+      <latheGeometry args={[king ? chessKingProfile : pawnProfile, 32]} />
+      {king ? (
+        <meshPhysicalMaterial
+          color="#6381CE"
+          metalness={0.45}
+          roughness={0.2}
+          clearcoat={1}
+        />
+      ) : (
+        <meshPhysicalMaterial
+          color="#DCEBFF"
+          metalness={0.08}
+          roughness={0.12}
+          transmission={0.82}
+          thickness={0.6}
+          transparent
+          opacity={0.75}
+          clearcoat={1}
+        />
+      )}
+    </mesh>
+  );
+}
+
+function Connector({
+  start,
+  end,
+}: {
+  start: [number, number, number];
+  end: [number, number, number];
+}) {
+  const startVector = new THREE.Vector3(...start);
+  const endVector = new THREE.Vector3(...end);
+  const direction = endVector.clone().sub(startVector);
+
+  return (
+    <mesh
+      position={startVector.clone().add(endVector).multiplyScalar(0.5)}
+      quaternion={new THREE.Quaternion().setFromUnitVectors(
+        new THREE.Vector3(0, 1, 0),
+        direction.clone().normalize(),
+      )}
+    >
+      <cylinderGeometry args={[0.012, 0.012, direction.length(), 8]} />
+      <meshStandardMaterial color="#9AB8FF" transparent opacity={0.62} />
+    </mesh>
+  );
+}
+
+function GlassCubeFrame({ size = 1.65 }: { size?: number }) {
+  const half = size / 2;
+  const thickness = 0.055;
+  const bars: Array<{
+    position: [number, number, number];
+    scale: [number, number, number];
+  }> = [];
+
+  for (const x of [-half, half]) {
+    for (const z of [-half, half]) {
+      bars.push({
+        position: [x, 0, z],
+        scale: [thickness, size, thickness],
+      });
+    }
+  }
+  for (const y of [-half, half]) {
+    for (const z of [-half, half]) {
+      bars.push({
+        position: [0, y, z],
+        scale: [size, thickness, thickness],
+      });
+    }
+    for (const x of [-half, half]) {
+      bars.push({
+        position: [x, y, 0],
+        scale: [thickness, thickness, size],
+      });
+    }
+  }
+
+  return (
+    <group>
+      {bars.map((bar, index) => (
+        <mesh key={index} position={bar.position} scale={bar.scale}>
+          <boxGeometry />
+          <meshPhysicalMaterial
+            color="#DCEBFF"
+            metalness={0.08}
+            roughness={0.12}
+            transmission={0.72}
+            thickness={0.45}
+            transparent
+            opacity={0.62}
+            clearcoat={1}
+          />
+        </mesh>
+      ))}
+    </group>
+  );
 }
 
 function ObjectModel({
@@ -30,213 +165,331 @@ function ObjectModel({
   const group = useRef<THREE.Group>(null);
 
   useFrame((state, delta) => {
-    if (reduceMotion || !group) return;
-
     const object = group.current;
-    if (!object) return;
-
-    const targetX = active
-      ? state.pointer.y * 0.25
-      : 0;
-
-    const targetY = active
-      ? state.pointer.x * 0.35
-      : 0;
+    if (!object || reduceMotion || !active) return;
 
     object.rotation.x = THREE.MathUtils.damp(
       object.rotation.x,
-      targetX,
-      3,
-      delta
+      state.pointer.y * 0.12,
+      2.5,
+      delta,
     );
-
     object.rotation.y = THREE.MathUtils.damp(
       object.rotation.y,
-      targetY,
-      3,
-      delta
+      state.pointer.x * 0.16,
+      2.5,
+      delta,
     );
-
-    object.rotation.z += delta * 0.08;
+    object.rotation.z += delta * 0.035;
   });
 
-  const blue = "#3B82F6";
-  const cyan = "#00D9FF";
-
   const model = (
-    <>
-        {/* 01: Floating layered cubes */}
-        {type === "layers" && (
-          <group rotation={[0.3, -0.4, 0]}>
-            {[0, 1, 2].map((i) => (
-              <mesh
-                key={i}
-                position={[0, (i - 1) * 0.55, 0]}
-                rotation={[0, 0, i * 0.12]}
-              >
-                <boxGeometry args={[1.65, 0.25, 1.65]} />
+    <group ref={group}>
+      {type === "competence" && (
+        <group rotation={[0.28, -0.2, 0.1]}>
+          <mesh position={[-0.32, 0, 0]} rotation={[0.18, 0.2, 0]}>
+            <torusGeometry args={[0.9, 0.105, 28, 96]} />
+            <meshPhysicalMaterial
+              color="#527FDF"
+              metalness={0.5}
+              roughness={0.18}
+              clearcoat={1}
+            />
+          </mesh>
+          <mesh position={[0.32, 0.06, 0.12]} rotation={[1.15, 0.28, 0.6]}>
+            <torusGeometry args={[0.82, 0.09, 28, 96]} />
+            <meshPhysicalMaterial
+              color="#DCEBFF"
+              metalness={0.05}
+              roughness={0.1}
+              transmission={0.82}
+              thickness={0.8}
+              transparent
+              opacity={0.8}
+              clearcoat={1}
+            />
+          </mesh>
+        </group>
+      )}
+
+      {type === "building" && (
+        <group rotation={[0.18, -0.32, 0]}>
+          {[
+            { x: -0.7, y: -0.5, z: 0, scale: [0.72, 0.7, 0.68] },
+            { x: 0.05, y: -0.5, z: 0.15, scale: [0.72, 0.7, 0.72] },
+            { x: 0.8, y: -0.5, z: 0, scale: [0.68, 0.7, 0.68] },
+            { x: -0.35, y: 0.28, z: 0, scale: [0.68, 0.82, 0.72] },
+            { x: 0.42, y: 0.3, z: 0.12, scale: [0.72, 1.12, 0.72] },
+            { x: 0.05, y: 1.05, z: -0.08, scale: [0.62, 0.55, 0.62] },
+          ].map((block, index) => (
+            <mesh
+              key={index}
+              position={[block.x, block.y, block.z]}
+              scale={block.scale as [number, number, number]}
+              castShadow
+            >
+              <boxGeometry args={[1, 1, 1]} />
+              <meshPhysicalMaterial
+                color={index % 2 === 0 ? "#6381CE" : "#DCEBFF"}
+                metalness={index % 2 === 0 ? 0.35 : 0.08}
+                roughness={0.18}
+                transmission={index % 2 === 0 ? 0.12 : 0.72}
+                thickness={0.55}
+                transparent={index % 2 !== 0}
+                opacity={index % 2 === 0 ? 1 : 0.68}
+                clearcoat={1}
+              />
+            </mesh>
+          ))}
+        </group>
+      )}
+
+      {type === "competition" && (
+        <group rotation={[0, -0.18, 0]}>
+          {[
+            [-1.25, -0.82, -0.1],
+            [-0.8, -0.82, -0.35],
+            [-0.42, -0.82, -0.05],
+            [0.42, -0.82, -0.05],
+            [0.84, -0.82, -0.3],
+            [1.25, -0.82, -0.05],
+          ].map((position, index) => (
+            <ChessPiece
+              key={index}
+              position={position as [number, number, number]}
+            />
+          ))}
+          <ChessPiece king position={[0, -0.18, 0.1]} />
+        </group>
+      )}
+
+      {type === "standards" && (
+        <group rotation={[0.08, -0.24, 0]}>
+          {[-1.05, -0.52, 0, 0.52, 1.05].map((x, index) => (
+            <mesh
+              key={x}
+              position={[x, 0, 0]}
+              scale={[0.16, index % 2 === 0 ? 1.45 : 1.05, 0.22]}
+              castShadow
+            >
+              <boxGeometry />
+              <meshPhysicalMaterial
+                color={index === 2 ? "#527FDF" : "#DCEBFF"}
+                metalness={0.16}
+                roughness={0.13}
+                transmission={index === 2 ? 0.16 : 0.78}
+                thickness={0.5}
+                transparent={index !== 2}
+                opacity={index === 2 ? 1 : 0.68}
+                clearcoat={1}
+              />
+            </mesh>
+          ))}
+          <mesh position={[0, 0.9, 0]}>
+            <boxGeometry args={[2.55, 0.08, 0.32]} />
+            <meshStandardMaterial color="#6381CE" metalness={0.45} roughness={0.22} />
+          </mesh>
+        </group>
+      )}
+
+      {type === "comfort" && (
+        <group rotation={[0.2, -0.32, 0]}>
+          <GlassCubeFrame />
+          <mesh position={[0, 0.56, 0.06]} castShadow>
+            <sphereGeometry args={[0.52, 48, 48]} />
+            <meshPhysicalMaterial
+              color="#527FDF"
+              metalness={0.16}
+              roughness={0.08}
+              clearcoat={1}
+              clearcoatRoughness={0.05}
+            />
+          </mesh>
+        </group>
+      )}
+
+      {type === "institutions" && (
+        <group rotation={[0.08, -0.26, 0]}>
+          {[-1.08, -0.38, 0.38, 1.08].map((x, index) => (
+            <mesh key={x} position={[x, -0.12, 0]} castShadow>
+              <cylinderGeometry args={[0.13, 0.16, 1.85, 32]} />
+              <meshPhysicalMaterial
+                color={index === 1 || index === 2 ? "#DCEBFF" : "#6381CE"}
+                metalness={0.3}
+                roughness={0.18}
+                transmission={index === 1 || index === 2 ? 0.68 : 0.08}
+                thickness={0.55}
+                transparent={index === 1 || index === 2}
+                opacity={0.76}
+                clearcoat={1}
+              />
+            </mesh>
+          ))}
+          <mesh position={[0, 0.98, 0]} castShadow>
+            <boxGeometry args={[2.8, 0.24, 0.82]} />
+            <meshPhysicalMaterial
+              color="#192233"
+              metalness={0.6}
+              roughness={0.2}
+              clearcoat={1}
+            />
+          </mesh>
+          <mesh position={[0, -1.12, 0]}>
+            <boxGeometry args={[2.9, 0.1, 0.92]} />
+            <meshStandardMaterial color="#9AB8FF" metalness={0.3} roughness={0.25} />
+          </mesh>
+        </group>
+      )}
+
+      {type === "failure" && (
+        <group rotation={[0.22, -0.3, 0]}>
+          <mesh position={[0, 0, 0]} rotation={[0.12, 0.2, 0]} castShadow>
+            <boxGeometry args={[0.95, 0.95, 0.95]} />
+            <meshPhysicalMaterial
+              color="#6381CE"
+              metalness={0.32}
+              roughness={0.18}
+              clearcoat={1}
+            />
+          </mesh>
+          {[
+            { position: [-0.82, 0.8, 0.12], rotation: [0.15, 0.3, -0.3] },
+            { position: [0.72, 0.8, -0.18], rotation: [-0.2, 0.2, 0.4] },
+            { position: [-0.96, -0.65, -0.05], rotation: [0.3, -0.2, 0.2] },
+            { position: [0.9, -0.62, 0.12], rotation: [-0.1, 0.45, -0.25] },
+            { position: [0.02, 1.25, -0.2], rotation: [0.35, 0.4, 0.15] },
+          ].map((fragment, index) => (
+            <mesh
+              key={index}
+              position={
+                fragment.position as [number, number, number]
+              }
+              rotation={
+                fragment.rotation as [number, number, number]
+              }
+              castShadow
+            >
+              <tetrahedronGeometry args={[0.38, 0]} />
+              <meshPhysicalMaterial
+                color={index % 2 ? "#DCEBFF" : "#527FDF"}
+                metalness={0.2}
+                roughness={0.14}
+                transmission={index % 2 ? 0.62 : 0.12}
+                thickness={0.5}
+                transparent={index % 2 !== 0}
+                opacity={0.8}
+                clearcoat={1}
+              />
+            </mesh>
+          ))}
+        </group>
+      )}
+
+      {type === "wealth" && (
+        <group rotation={[0.22, -0.28, 0]}>
+          <mesh rotation={[0.9, 0.2, 0.45]}>
+            <torusGeometry args={[0.9, 0.14, 32, 100]} />
+            <meshPhysicalMaterial
+              color="#6381CE"
+              metalness={0.24}
+              roughness={0.1}
+              transmission={0.32}
+              thickness={0.8}
+              clearcoat={1}
+            />
+          </mesh>
+          <mesh position={[0.95, 0.85, 0.18]} rotation={[0.25, 0.3, 0.2]}>
+            <octahedronGeometry args={[0.34, 0]} />
+            <meshPhysicalMaterial
+              color="#DCEBFF"
+              metalness={0.08}
+              roughness={0.12}
+              transmission={0.78}
+              thickness={0.7}
+              transparent
+              opacity={0.72}
+              clearcoat={1}
+            />
+          </mesh>
+        </group>
+      )}
+
+      {type === "technology" && (
+        <group rotation={[0.12, -0.24, 0]}>
+          {(
+            [
+              [-1.05, 0.72, 0.12],
+              [1.05, 0.72, -0.12],
+              [-1.05, -0.72, -0.12],
+              [1.05, -0.72, 0.12],
+              [0, 1.22, 0],
+              [0, -1.22, 0],
+            ] as [number, number, number][]
+          ).map((position, index) => (
+            <group key={index}>
+              <Connector start={[0, 0, 0]} end={position} />
+              <mesh position={position} rotation={[0.25, 0.3, 0.2]}>
+                <boxGeometry args={[0.5, 0.5, 0.5]} />
                 <meshPhysicalMaterial
-                  color={i === 1 ? cyan : blue}
-                  metalness={0.75}
-                  roughness={0.18}
+                  color={index % 2 === 0 ? "#DCEBFF" : "#6381CE"}
+                  metalness={0.18}
+                  roughness={0.12}
+                  transmission={index % 2 === 0 ? 0.76 : 0.14}
+                  thickness={0.55}
+                  transparent={index % 2 === 0}
+                  opacity={0.78}
                   clearcoat={1}
                 />
               </mesh>
-            ))}
-          </group>
-        )}
-
-        {/* 02: Glass sphere */}
-        {type === "sphere" && (
+            </group>
+          ))}
           <mesh>
-            <icosahedronGeometry args={[1.2, 3]} />
-            <MeshTransmissionMaterial
-              color={blue}
-              transmission={0.75}
-              thickness={0.5}
-              roughness={0.12}
-              ior={1.3}
-              chromaticAberration={0.04}
-              backside
+            <icosahedronGeometry args={[0.46, 2]} />
+            <meshPhysicalMaterial
+              color="#527FDF"
+              emissive="#315EB8"
+              emissiveIntensity={0.1}
+              metalness={0.35}
+              roughness={0.16}
+              clearcoat={1}
             />
           </mesh>
-        )}
+        </group>
+      )}
 
-        {/* 03: Governance structure */}
-        {type === "structure" && (
-          <group>
-            {[-0.8, 0, 0.8].map((x, i) => (
-              <mesh
-                key={i}
-                position={[x, 0, 0]}
-              >
-                <cylinderGeometry
-                  args={[0.17, 0.2, 2, 24]}
-                />
-                <meshStandardMaterial
-                  color={i === 1 ? cyan : blue}
-                  metalness={0.8}
-                  roughness={0.2}
-                />
-              </mesh>
-            ))}
-
-            <mesh position={[0, 1.1, 0]}>
-              <boxGeometry args={[2.5, 0.22, 0.8]} />
-              <meshStandardMaterial
-                color="#93C5FD"
-                metalness={0.8}
-                roughness={0.2}
-              />
-            </mesh>
-
-            <mesh position={[0, -1.1, 0]}>
-              <boxGeometry args={[2.6, 0.25, 0.9]} />
-              <meshStandardMaterial
-                color="#1E40AF"
-                metalness={0.8}
-                roughness={0.2}
-              />
-            </mesh>
-          </group>
-        )}
-
-        {/* 04: Connected leadership nodes */}
-        {type === "network" && (
-          <group>
-            {[
-              [-1, 0, 0],
-              [1, 0, 0],
-              [0, 1, 0],
-              [0, -1, 0],
-              [0, 0, 1],
-            ].map((position, i) => (
-              <mesh
-                key={i}
-                position={position as [number, number, number]}
-              >
-                <sphereGeometry args={[0.22, 24, 24]} />
-                <meshStandardMaterial
-                  color={i === 4 ? cyan : blue}
-                  metalness={0.6}
-                  roughness={0.2}
-                  emissive={blue}
-                  emissiveIntensity={0.15}
+      {type === "india" && (
+        <group rotation={[0.12, -0.32, 0]}>
+          {[0.55, 0.9, 1.28, 1.7, 2.15].map((height, index) => (
+            <group
+              key={height}
+              position={[(index - 2) * 0.56, -0.82 + height / 2, 0]}
+            >
+              <mesh castShadow>
+                <boxGeometry args={[0.48, height, 0.5]} />
+                <meshPhysicalMaterial
+                  color={index % 2 === 0 ? "#6381CE" : "#DCEBFF"}
+                  metalness={0.18}
+                  roughness={0.14}
+                  transmission={index % 2 === 0 ? 0.12 : 0.75}
+                  thickness={0.6}
+                  transparent={index % 2 !== 0}
+                  opacity={0.78}
+                  clearcoat={1}
                 />
               </mesh>
-            ))}
-
-            {[
-              [[-1, 0, 0], [0, 1, 0]],
-              [[1, 0, 0], [0, 1, 0]],
-              [[-1, 0, 0], [0, -1, 0]],
-              [[1, 0, 0], [0, -1, 0]],
-              [[0, 1, 0], [0, 0, 1]],
-              [[0, -1, 0], [0, 0, 1]],
-            ].map(([start, end], i) => {
-              const a = new THREE.Vector3(...start);
-              const b = new THREE.Vector3(...end);
-              const direction = b.clone().sub(a);
-
-              return (
-                <mesh
-                  key={i}
-                  position={a.clone().add(b).multiplyScalar(0.5)}
-                  quaternion={new THREE.Quaternion().setFromUnitVectors(
-                    new THREE.Vector3(0, 1, 0),
-                    direction.clone().normalize()
-                  )}
-                >
-                  <cylinderGeometry
-                    args={[0.025, 0.025, direction.length(), 8]}
-                  />
-                  <meshStandardMaterial color="#60A5FA" />
-                </mesh>
-              );
-            })}
-          </group>
-        )}
-
-        {/* 05: Ascending blocks */}
-        {type === "growth" && (
-          <group rotation={[0.2, -0.3, 0]}>
-            {[0.5, 0.9, 1.35, 1.8].map(
-              (height, i) => (
-                <mesh
-                  key={i}
-                  position={[
-                    (i - 1.5) * 0.65,
-                    -1 + height / 2,
-                    0,
-                  ]}
-                >
-                  <boxGeometry
-                    args={[0.48, height, 0.55]}
-                  />
-                  <meshPhysicalMaterial
-                    color={i === 3 ? cyan : blue}
-                    metalness={0.8}
-                    roughness={0.18}
-                    clearcoat={1}
-                  />
-                </mesh>
-              )
-            )}
-          </group>
-        )}
-    </>
+            </group>
+          ))}
+        </group>
+      )}
+    </group>
   );
 
   return (
-    <group ref={group}>
+    <group>
       {reduceMotion ? (
         model
       ) : (
-        <Float
-          speed={1.4}
-          rotationIntensity={0.15}
-          floatIntensity={0.35}
-        >
+        <Float speed={0.7} rotationIntensity={0.08} floatIntensity={0.16}>
           {model}
         </Float>
       )}
@@ -244,10 +497,7 @@ function ObjectModel({
   );
 }
 
-export default function Philosophy3D({
-  type,
-  active,
-}: Props) {
+export default function Philosophy3D({ type, active }: Props) {
   const reduceMotion = useReducedMotion();
   const dpr = useCanvasDpr();
 
@@ -256,30 +506,22 @@ export default function Philosophy3D({
       <Canvas
         frameloop={reduceMotion ? "demand" : "always"}
         dpr={dpr}
-        camera={{
-          position: [0, 0, 5],
-          fov: 40,
-        }}
+        camera={{ position: [0, 0, 5.4], fov: 40 }}
         gl={{
           alpha: true,
           antialias: true,
           powerPreference: "low-power",
         }}
       >
-        <ambientLight intensity={1.5} />
-
+        <ambientLight intensity={1.35} />
         <directionalLight
           position={[4, 5, 5]}
-          intensity={3}
-          color="#93C5FD"
+          intensity={2.2}
+          color="#DCEBFF"
+          castShadow
         />
-
-        <pointLight
-          position={[-3, -2, 3]}
-          intensity={25}
-          color="#3B82F6"
-        />
-
+        <pointLight position={[-3, -2, 3]} intensity={3.5} color="#6381CE" />
+        <pointLight position={[2, 1, -3]} intensity={2} color="#A9C9FF" />
         <ObjectModel
           type={type}
           active={active}

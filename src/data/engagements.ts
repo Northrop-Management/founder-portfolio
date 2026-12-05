@@ -13,6 +13,38 @@ export interface EngagementCategory {
   companies: Engagement[];
 }
 
+export const engagementPageContent = {
+  label: "03 / PROJECTS",
+  heading: "Experience Across",
+  highlightedHeading: "Institutions.",
+  description: "Selected professional engagements across diverse industries.",
+  disclaimer:
+    "Selected professional engagements — not necessarily direct clients.",
+};
+
+export const engagementHeroContent = {
+  label: "03 — SELECTED ENGAGEMENTS",
+  heading: {
+    first: "Selected",
+    second: "Engagements.",
+  },
+  tagline: "Experience. Perspective. Institutional understanding.",
+};
+
+export const behindTheWorkContent = {
+  label: "BEHIND THE WORK",
+  firstStatement: "Most people learn business from companies that worked.",
+  secondStatement: "I learned it from companies that did not.",
+  perspectiveLabel: "A PROFESSIONAL PERSPECTIVE",
+  paragraphs: [
+    "For three years I examined businesses under assignments from public sector banks and insolvency tribunals.",
+    "Four vantage points on the same object: the company as it reports itself, as its lender sees it, as an investigator finds it, and as it looks once it has already failed.",
+    "Very few people get all four, and the combination is worth more than any single one of them.",
+  ],
+  transition: "What follows is what the work actually taught me.",
+  nextSectionId: "lessons-from-experience",
+};
+
 export const engagementCategories: EngagementCategory[] = [
   {
     id: "financial",

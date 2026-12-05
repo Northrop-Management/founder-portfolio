@@ -1,243 +1,41 @@
-
 "use client";
 
 import dynamic from "next/dynamic";
-
-
-import {
-  motion,
-  useInView,
-  useReducedMotion,
-} from "motion/react";
 import { useRef } from "react";
-import {
-  ArrowUpRight,
-  Mail,
-  Link,
-  Globe2,
-} from "lucide-react";
-
+import { motion, useInView, useReducedMotion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import { contactData } from "@/data/contact";
+import Navbar from "@/components/layout/Navbar";
 
-const ContactRobot = dynamic(
-  () => import("./ContactRobot"),
-  {
-    ssr: false,
-    loading: () => null,
-  }
-);
+const ContactRobot = dynamic(() => import("./ContactRobot"), { ssr:false, loading:()=>null });
 
 export default function ContactPage() {
-  const contactRef = useRef<HTMLElement>(null);
-  const contactVisible = useInView(contactRef, {
-    margin: "200px",
-  });
+  const ref = useRef<HTMLElement>(null);
+  const visible = useInView(ref,{margin:"200px"});
   const reduceMotion = useReducedMotion();
-
-  const initialAnimation = {
-    opacity: 0,
-    y: reduceMotion ? 0 : 30,
-  };
-
-  const visibleAnimation = {
-    opacity: 1,
-    y: 0,
-  };
+  const reveal = (delay=0) => ({ initial:reduceMotion?false:{opacity:0,y:24}, animate:{opacity:1,y:0}, transition:{duration:.75,delay,ease:[.22,1,.36,1] as const} });
 
   return (
-    <main
-      ref={contactRef}
-      id="contact"
-      className="relative isolate min-h-[100svh] overflow-hidden bg-[#050505] text-white"
-    >
-      {/* BACKGROUND BLUE GLOW */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
-      >
-        <div className="absolute left-1/2 top-1/2 h-[650px] w-[650px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3B82F6]/[0.09] blur-[150px]" />
+    <section ref={ref} id="contact" className="relative isolate min-h-[100svh] overflow-hidden bg-[#050505] text-white">
+      <div className="absolute right-5 top-6 z-30 md:contents">
+        <Navbar placement="contact" />
       </div>
+      <div aria-hidden="true" className="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,rgba(24,28,36,.28)_0%,rgba(5,5,5,.08)_42%,transparent_72%)]" />
+      <div aria-hidden="true" className="absolute inset-0 z-[1] opacity-70" style={{backgroundImage:"linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)",backgroundSize:"76px 72px",maskImage:"radial-gradient(circle at center,black,transparent 78%)"}} />
+      <div className="pointer-events-none absolute inset-0 z-[2] translate-y-8 opacity-30 md:translate-y-10 md:opacity-35">{visible&&<ContactRobot />}</div>
 
-      {/* CENTER 3D ROBOT */}
-      <div className="pointer-events-none absolute inset-0 z-[1] opacity-75 md:opacity-90">
-        {contactVisible && <ContactRobot />}
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1500px] flex-col items-center justify-center px-5 py-16 text-center md:translate-y-10 md:px-10 md:py-20">
+        <motion.div {...reveal(0)} className="mb-7 flex items-center gap-4"><span className="h-px w-7 bg-[#527FDF]" /><span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#9BBDF3] md:text-xs">{contactData.eyebrow}</span><span className="h-px w-7 bg-[#527FDF]" /></motion.div>
+        <motion.p {...reveal(.1)} className="mb-7 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#777777] md:text-xs">{contactData.subtitle}</motion.p>
+        <motion.h2 {...reveal(.2)} className="max-w-[900px] text-balance text-[clamp(3rem,8.2vw,7rem)] font-semibold leading-[1] tracking-[-0.065em]">
+          {contactData.heading.first}<br />{contactData.heading.second}<br /><span className="bg-gradient-to-r from-[#EAF2FF] to-[#527FDF] bg-clip-text text-transparent">{contactData.heading.highlight}</span>
+        </motion.h2>
+        <motion.p {...reveal(.38)} className="mt-8 max-w-[580px] text-sm leading-[1.9] text-[#A3A3A3] md:mt-9 md:text-base">{contactData.description}</motion.p>
+        <motion.div {...reveal(.52)} className="mt-8 flex flex-wrap items-center justify-center gap-5 md:mt-10">
+          <motion.a href={`mailto:${contactData.email}`} whileHover={reduceMotion?undefined:{y:-2}} className="group inline-flex min-h-12 items-center gap-5 rounded-full bg-[#527FDF] px-7 py-4 text-sm font-semibold text-white shadow-[0_16px_40px_rgba(82,127,223,.22)] transition-colors hover:bg-[#406CC9]">{contactData.primaryButton}<ArrowUpRight size={18} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></motion.a>
+          <a href={contactData.company.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 text-sm font-semibold text-[#9CA3AF] transition-colors hover:text-white">{contactData.company.ctaLabel}<ArrowUpRight size={17} /></a>
+        </motion.div>
       </div>
-
-      {/* DARK OVERLAY */}
-      <div className="pointer-events-none absolute inset-0 z-[2] bg-black/60" />
-
-      {/* RADIAL GRADIENT */}
-      <div className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(5,5,5,0.3)_55%,#050505_100%)]" />
-
-      {/* GRID PATTERN */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2] opacity-[0.035]"
-        style={{
-          backgroundImage:
-            "linear-gradient(#3B82F6 1px, transparent 1px), linear-gradient(90deg, #3B82F6 1px, transparent 1px)",
-          backgroundSize: "80px 80px",
-        }}
-      />
-
-      {/* CENTER CONTENT */}
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1500px] flex-col items-center justify-center px-5 py-16 text-center md:px-10 md:py-20">
-
-        {/* SECTION LABEL */}
-        <motion.div
-          initial={initialAnimation}
-          animate={visibleAnimation}
-          transition={{
-            duration: 0.7,
-          }}
-          className="mb-8 flex items-center justify-center gap-4"
-        >
-          <span className="h-px w-8 bg-[#3B82F6]" />
-
-          <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#93C5FD] md:text-xs">
-            {contactData.eyebrow}
-          </span>
-
-          <span className="h-px w-8 bg-[#3B82F6]" />
-        </motion.div>
-
-        {/* SUBTITLE */}
-        <motion.p
-          initial={initialAnimation}
-          animate={visibleAnimation}
-          transition={{
-            duration: 0.7,
-            delay: 0.1,
-          }}
-          className="mb-7 text-[10px] uppercase tracking-[0.25em] text-white/55 md:text-xs"
-        >
-          {contactData.subtitle}
-        </motion.p>
-
-        {/* MAIN HEADING */}
-        <motion.h1
-          initial={initialAnimation}
-          animate={visibleAnimation}
-          transition={{
-            duration: 0.9,
-            delay: 0.2,
-          }}
-          className="max-w-[1100px] text-balance text-[clamp(2.4rem,8vw,8rem)] font-medium leading-[1.02] tracking-[-0.065em]"
-        >
-          {contactData.heading.first}
-          <br />
-
-          {contactData.heading.second}
-          <br />
-
-          <span className="bg-gradient-to-r from-white via-[#93C5FD] to-[#3B82F6] bg-clip-text text-transparent">
-            {contactData.heading.highlight}
-          </span>
-        </motion.h1>
-
-        {/* DESCRIPTION */}
-        <motion.p
-          initial={initialAnimation}
-          animate={visibleAnimation}
-          transition={{
-            duration: 0.8,
-            delay: 0.4,
-          }}
-          className="mt-9 max-w-[620px] text-sm leading-[1.9] text-white/70 md:text-base"
-        >
-          {contactData.description}
-        </motion.p>
-
-        {/* BUTTONS */}
-        <motion.div
-          initial={initialAnimation}
-          animate={visibleAnimation}
-          transition={{
-            duration: 0.8,
-            delay: 0.55,
-          }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-4 md:mt-11 md:gap-5"
-        >
-          <motion.a
-            href={`mailto:${contactData.email}`}
-            whileHover={reduceMotion ? undefined : { scale: 1.05 }}
-            whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-            className="group inline-flex items-center gap-5 rounded-full bg-[#3B82F6] px-8 py-4 text-sm font-medium text-white shadow-[0_0_40px_rgba(59,130,246,0.2)] transition-colors duration-300 hover:bg-[#2563EB]"
-          >
-            {contactData.email
-              ? contactData.primaryButton
-              : contactData.company.name}
-
-            <ArrowUpRight
-              size={18}
-              className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-            />
-          </motion.a>
-
-          <a
-            href={contactData.company.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
-          >
-            Explore Northrop
-
-            <ArrowUpRight
-              size={17}
-              className="transition-transform group-hover:translate-x-1"
-            />
-          </a>
-        </motion.div>
-
-        {/* BOTTOM CONTACT LINKS */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{
-            duration: 1,
-            delay: 0.8,
-          }}
-          className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 border-t border-white/10 pt-7 md:mt-20 md:gap-10"
-        >
-          {contactData.email && (
-            <a
-              href={`mailto:${contactData.email}`}
-              className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-white/55 transition-colors hover:text-[#93C5FD]"
-            >
-              <Mail size={16} />
-              Email
-            </a>
-          )}
-
-          {contactData.linkedin && (
-            <a
-              href={contactData.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-white/55 transition-colors hover:text-[#93C5FD]"
-            >
-              <Link size={16} />
-              LinkedIn
-            </a>
-          )}
-
-          <a
-            href={contactData.company.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-white/55 transition-colors hover:text-[#93C5FD]"
-          >
-            <Globe2 size={16} />
-            Northrop Management
-          </a>
-        </motion.div>
-
-        {/* FOOTER */}
-        <div className="mt-10 flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-white/35">
-          <p>{contactData.footer}</p>
-          <p>{contactData.copyright}</p>
-        </div>
-      </div>
-    </main>
+    </section>
   );
 }

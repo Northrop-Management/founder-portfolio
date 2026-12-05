@@ -22,6 +22,14 @@ export interface CompanyDetails {
   ctaLabel?: string;
 }
 
+export const companyPageContent = {
+  label: "04 / COMPANIES",
+  heading: "Three Entities.",
+  highlightedHeading: "One Institutional Vision.",
+  description:
+    "Three distinct entities connected by a broader institutional vision, reflecting a commitment to professional excellence, independent thinking, and long-term value creation.",
+};
+
 const northropManagementDetails: CompanyDetails = {
   title: "Beyond Advisory. Building an Institution.",
   paragraphs: [
