@@ -36,7 +36,7 @@ export const opinions: Opinion[] = [
     heading: "Indian institutions should set the benchmark.",
     highlight: "benchmark.",
     description:
-      "Why should Indian advisory firms spend their existence measuring themselves against the global four? We should be building institutions with comparable rigour, global standards and the ambition to become the benchmark ourselves.",
+      "Why should Indian advisory firms spend their existence measuring themselves against the global four? We should be building institutions with comparable rigour, global standards and the ambition to become the benchmark ourselves.India possesses the intellectual capital, professional expertise and entrepreneurial ambition necessary to build institutions of global significance. The challenge lies in moving beyond conventional service models and developing independent capabilities, stronger institutional frameworks and a culture of uncompromising excellence.",
     artwork: "institution",
     articleTitle: "Indian Businesses Aren't Built to Go Global",
     articleUrl: "https://www.linkedin.com/in/ashish-chaudhary-md/",

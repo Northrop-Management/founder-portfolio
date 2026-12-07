@@ -20,7 +20,6 @@ import {
   ArrowRight,
   ArrowUpRight,
 } from "lucide-react";
-import OpinionsIllustration from "@/components/home/OpinionsIllustration";
 import { opinions, type Opinion } from "@/data/opinions";
 
 const stackedLayoutQuery =
@@ -275,25 +274,8 @@ function PerspectivePanel({
             </p>
           </div>
 
-          <div
-            className={`relative z-10 mt-4 items-center ${
-              compact
-                ? "flex flex-col items-stretch gap-3"
-                : "grid min-h-[220px] grid-cols-[minmax(0,1fr)_minmax(170px,260px)] gap-3 md:min-h-[235px] md:gap-5 lg:grid-cols-[minmax(0,1fr)_280px]"
-            }`}
-          >
+          <div className="relative z-10 mt-4">
             <HighlightedHeading opinion={active} compact={compact} />
-            <div
-              aria-hidden="true"
-              className={`relative mx-auto w-full ${
-                compact
-                  ? "h-[185px] max-w-[210px]"
-                  : "h-[205px] max-w-[240px] md:h-[225px] md:max-w-[250px] lg:h-[260px] lg:max-w-[280px]"
-              }`}
-            >
-              <div className="pointer-events-none absolute bottom-[8%] left-1/2 h-7 w-[72%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse,rgba(25,34,51,.18)_0%,rgba(99,129,206,.08)_42%,transparent_74%)] blur-md" />
-              <OpinionsIllustration artwork={active.artwork} />
-            </div>
           </div>
 
           <div className="relative z-10 mt-2">
