@@ -14,7 +14,7 @@ export interface EngagementCategory {
 }
 
 export const engagementPageContent = {
-  
+  label: "SELECTED ENGAGEMENTS",
   heading: "Experience Across",
   highlightedHeading: "Institutions.",
   description: "Selected professional engagements across diverse industries.",
