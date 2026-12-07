@@ -147,13 +147,6 @@ function PerspectiveNavigation({
               }`}
             >
               <span
-                className={`font-mono text-xs tracking-[0.08em] ${
-                  isActive ? "text-[#607BB6]" : "text-[#98A2B3]"
-                }`}
-              >
-                {opinion.number}
-              </span>
-              <span
                 className={`min-w-0 flex-1 text-[13px] leading-5 transition-colors duration-300 motion-reduce:transition-none md:text-sm ${
                   isActive
                     ? "font-semibold text-[#171E2F]"
@@ -276,21 +269,8 @@ function PerspectivePanel({
               : "absolute inset-0 rounded-[2px] p-6 md:p-8 lg:p-10"
           }`}
         >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-4 -top-8 z-0 select-none text-[clamp(9rem,16vw,14rem)] font-semibold leading-none tracking-[-0.09em] text-[rgba(23,30,47,0.035)]"
-          >
-            {active.number}
-          </span>
-
           <div className="relative z-10 flex items-center text-[10px] font-medium uppercase tracking-[0.16em] text-[#667085] md:text-[11px]">
             <p className="min-w-0 truncate">
-              <span className="font-mono text-[#607BB6]">
-                {active.number}
-              </span>
-              <span aria-hidden="true" className="px-2 text-[#98A2B3]">
-                /
-              </span>
               {active.category}
             </p>
           </div>
@@ -345,9 +325,6 @@ function PerspectivePanel({
 
           <div className="relative z-10 mt-auto border-t border-[#E2E5EA] pt-4">
             <div className="flex items-center gap-4">
-              <p className="shrink-0 font-mono text-[11px] tracking-[0.1em] text-[#667085]">
-                {active.number} / {String(opinions.length).padStart(2, "0")}
-              </p>
               <div
                 role="progressbar"
                 aria-label="Perspective progress"
@@ -437,7 +414,9 @@ export default function OpinionsPerspectiveExperience() {
         Math.floor(nextProgress * opinions.length),
       );
 
-      progress.set(nextProgress);
+      progress.set(
+        nextIndex === opinions.length - 1 ? 1 : nextProgress,
+      );
       if (nextIndex === activeIndexRef.current) return;
 
       setDirection(nextIndex > activeIndexRef.current ? 1 : -1);
@@ -497,9 +476,9 @@ export default function OpinionsPerspectiveExperience() {
             : "h-full px-0 pb-5 pt-4 sm:px-2 md:px-8 md:pb-6 md:pt-5 lg:px-14"
         }`}
       >
-        <header className="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-[#DCE1E9] pr-12 text-[9px] font-medium uppercase tracking-[0.2em] text-[#667085] md:pr-0 md:text-[10px]">
+        <header className="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-[#DCE1E9] pr-12 text-[10px] font-bold uppercase tracking-[0.22em] text-[#3F5FAE] md:pr-0 md:text-xs">
           <p className="flex min-w-0 items-center gap-2.5 truncate">
-            <span aria-hidden="true" className="size-1.5 shrink-0 bg-[#607BB6]" />
+            <span aria-hidden="true" className="size-2 shrink-0 bg-[#3F5FAE]" />
             <span className="truncate">Opinions / Perspectives</span>
           </p>
         </header>

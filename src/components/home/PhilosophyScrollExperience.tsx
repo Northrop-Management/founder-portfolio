@@ -199,7 +199,7 @@ export default function PhilosophyScrollExperience() {
                   className={`flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.25em] md:text-xs ${philosophyTheme.label}`}
                 >
                   <span className="h-px w-8 bg-current" aria-hidden="true" />
-                  <span>{perspective.number} / PERSPECTIVE</span>
+                  <span>PERSPECTIVE</span>
                 </div>
                 <h1
                   id="philosophy-current-heading"
@@ -239,7 +239,7 @@ export default function PhilosophyScrollExperience() {
               className="pointer-events-none absolute bottom-[12%] left-1/2 h-12 w-[62%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse,rgba(25,34,51,.18)_0%,rgba(99,129,206,.08)_42%,transparent_74%)] blur-lg"
             />
             <PhilosophyObject
-              type={perspective.objectType}
+              type="competence"
               active
               upright
             />

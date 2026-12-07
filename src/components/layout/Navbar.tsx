@@ -5,10 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { Roboto_Flex } from "next/font/google";
+import { Syne } from "next/font/google";
 
-const homeCoverFont = Roboto_Flex({
-  axes: ["wdth"],
+const homeCoverFont = Syne({
   display: "swap",
   subsets: ["latin"],
 });
@@ -75,14 +74,14 @@ export default function Navbar() {
         layout={!isHomeCoverNavigation}
         animate={{
           top: isHomeCoverNavigation ? 0 : isCompactNavigation ? "50%" : 0,
-          right: isHomeCoverNavigation ? 0 : isCompactNavigation ? 0 : 32,
+          right: isHomeCoverNavigation ? 48 : isCompactNavigation ? 0 : 32,
           height: isHomeCoverNavigation
             ? "100svh"
             : isCompactNavigation
               ? 134
               : "100vh",
           width: isHomeCoverNavigation
-            ? "clamp(280px, 24vw, 340px)"
+            ? "clamp(320px, 23vw, 420px)"
             : isCompactNavigation
               ? 36
               : 140,
@@ -144,13 +143,8 @@ export default function Navbar() {
                   isCompactNavigation
                     ? "absolute right-[48px] top-1/2 -translate-y-1/2 translate-x-2 whitespace-nowrap text-sm font-bold text-[#6381CE] opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
                     : isHomeCoverNavigation
-                      ? `${homeCoverFont.className} inline-block text-[clamp(1.75rem,2.9vw,2.625rem)] font-black leading-[1.1] tracking-[-0.5px] text-white transition-[color,translate] duration-300 group-hover:translate-x-1 group-hover:text-[#A7BDF5] group-focus-visible:translate-x-1 group-focus-visible:text-[#A7BDF5] motion-reduce:transition-none`
+                      ? `${homeCoverFont.className} inline-block ${item.href === "/projects" ? "max-w-[9em]" : ""} text-[clamp(24px,2.4vw,40px)] font-bold leading-[1.15] tracking-[-0.5px] text-white transition-[color,translate] duration-300 ease-in-out group-hover:translate-x-[5px] group-hover:text-[#A7BDF5] group-focus-visible:translate-x-[5px] group-focus-visible:text-[#A7BDF5] motion-reduce:transition-none`
                       : "text-[15px] font-bold leading-6 md:text-lg"
-                }
-                style={
-                  isHomeCoverNavigation
-                    ? { fontVariationSettings: '"wdth" 115' }
-                    : undefined
                 }
               >
                 {item.label}
@@ -227,18 +221,13 @@ export default function Navbar() {
                 }}
                 className={`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6381CE] ${
                   isHomeCoverNavigation
-                    ? `${homeCoverFont.className} block w-full text-left text-[clamp(1.5rem,5.5vw,1.75rem)] font-black leading-[1.1] tracking-[-0.5px] text-white transition-[color,translate] duration-300 hover:translate-x-1 hover:text-[#A7BDF5] focus-visible:translate-x-1 focus-visible:text-[#A7BDF5] motion-reduce:transition-none`
+                    ? `${homeCoverFont.className} block ${item.href === "/projects" ? "max-w-[9em]" : ""} w-full text-left text-[clamp(24px,2.4vw,40px)] font-bold leading-[1.15] tracking-[-0.5px] text-white transition-[color,translate] duration-300 ease-in-out hover:translate-x-[5px] hover:text-[#A7BDF5] focus-visible:translate-x-[5px] focus-visible:text-[#A7BDF5] motion-reduce:transition-none`
                     : `border-b border-[#6381CE]/50 px-1 py-1 text-[13px] leading-5 transition-colors ${
                         isCompactNavigation
                           ? "font-bold text-[#6381CE] hover:text-[#6381CE]"
                           : "font-bold text-white hover:text-white"
                       }`
                 }`}
-                style={
-                  isHomeCoverNavigation
-                    ? { fontVariationSettings: '"wdth" 115' }
-                    : undefined
-                }
               >
                 {item.label}
               </Link>
