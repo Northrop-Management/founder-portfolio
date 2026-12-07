@@ -1,20 +1,18 @@
 export const contactData = {
   accentColor: "#7188D2",
-  illustrationLabel: "A stylized typographic illustration reading Let's Talk",
+  illustrationLabel: "Animated concentric orbits around a central point",
   topStatements: {
-    left: "Meaningful conversations begin with a simple connection.",
-    right:
-      "Open to new perspectives, opportunities and professional engagements.",
+    left: "New perspectives. Meaningful collaborations. Lasting value.",
+    right: "START A CONVERSATION",
   },
-  eyebrow: "THE CONVERSATION",
+  eyebrow: "OPEN TO POSSIBILITIES",
   heading: {
-    before: "LET'S",
-    highlight: "TALK.",
+    before: "Let's",
+    highlight: " talk.",
   },
-  supportingWords: ["CONNECT.", "COLLABORATE.", "CREATE VALUE."],
+  supportingWords: ["CONNECT.", "COLLABORATE."],
   formEyebrow: "CONTACT / 01",
-  formTitle: "Start a conversation.",
-  formDescription: "Share your ideas, enquiries or opportunities.",
+  formTitle: "Send a message.",
   submitLabel: "Send message",
   sendingLabel: "Sending message",
   successMessage: "Thanks for reaching out. Your message has been sent.",

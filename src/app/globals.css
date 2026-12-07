@@ -188,11 +188,11 @@ body {
 }
 
 html[data-philosophy-theme="navy"] nav[aria-label="Main navigation"] a > span:first-child {
-  color: #d4ddf0;
+  color: #ffffff;
 }
 
 html[data-philosophy-theme="navy"] nav[aria-label="Main navigation"] a[aria-current="page"] > span:first-child {
-  color: #a9c9ff;
+  color: #ffffff;
 }
 
 html[data-philosophy-theme="navy"] nav[aria-label="Main navigation"] a > span:last-child {

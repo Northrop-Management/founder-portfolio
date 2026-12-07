@@ -5,6 +5,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { Roboto_Flex } from "next/font/google";
+
+const homeCoverFont = Roboto_Flex({
+  axes: ["wdth"],
+  display: "swap",
+  subsets: ["latin"],
+});
 
 const navigationItems = [
   { href: "/", label: "Home" },
@@ -75,7 +82,7 @@ export default function Navbar() {
               ? 134
               : "100vh",
           width: isHomeCoverNavigation
-            ? "clamp(180px, 21vw, 250px)"
+            ? "clamp(280px, 24vw, 340px)"
             : isCompactNavigation
               ? 36
               : 140,
@@ -96,12 +103,12 @@ export default function Navbar() {
           layout: sharedLayoutTransition,
         }}
         aria-label="Main navigation"
-        className={`fixed z-[100] hidden flex-col items-end ${
+        className={`fixed z-[100] hidden flex-col ${
           isHomeCoverNavigation
-            ? "justify-between bg-transparent px-6 text-right md:flex"
+            ? "items-start justify-center gap-6 bg-transparent px-6 text-left md:flex"
             : isCompactNavigation
-              ? "justify-between lg:flex"
-              : "justify-between text-right md:flex"
+              ? "items-end justify-between lg:flex"
+              : "items-end justify-between text-right md:flex"
         }`}
       >
         {navigationItems.map((item) => {
@@ -123,15 +130,11 @@ export default function Navbar() {
                 isCompactNavigation
                   ? "relative flex h-[2px] w-9 items-center justify-end after:absolute after:right-5 after:top-1/2 after:h-5 after:w-7 after:-translate-y-1/2 after:content-['']"
                   : isHomeCoverNavigation
-                    ? `flex min-h-[68px] w-full flex-col items-end justify-center px-1 text-right transition-colors focus-visible:outline-offset-2 focus-visible:outline-[#527FDF] ${
-                        isActive
-                          ? "font-semibold text-[#A9C9FF]"
-                          : "text-[#A9C9FF] hover:text-white"
-                      }`
+                    ? "group flex w-full flex-col items-start justify-center text-left focus-visible:outline-offset-2 focus-visible:outline-[#527FDF]"
                   : `inline-flex flex-col items-end px-1 py-0.5 text-right transition-colors focus-visible:outline-offset-2 focus-visible:outline-[#527FDF] ${
                       isActive
-                        ? "font-semibold text-white"
-                        : "text-[#A9C9FF] hover:text-white"
+                        ? "font-bold text-white"
+                        : "font-bold text-white hover:text-white"
                     }`
               }`}
             >
@@ -139,8 +142,15 @@ export default function Navbar() {
                 aria-hidden={isCompactNavigation ? true : undefined}
                 className={
                   isCompactNavigation
-                    ? "absolute right-[48px] top-1/2 -translate-y-1/2 translate-x-2 whitespace-nowrap text-sm font-medium text-[#6381CE] opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
-                    : "text-[15px] leading-6 md:text-lg"
+                    ? "absolute right-[48px] top-1/2 -translate-y-1/2 translate-x-2 whitespace-nowrap text-sm font-bold text-[#6381CE] opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                    : isHomeCoverNavigation
+                      ? `${homeCoverFont.className} inline-block text-[clamp(1.75rem,2.9vw,2.625rem)] font-black leading-[1.1] tracking-[-0.5px] text-white transition-[color,translate] duration-300 group-hover:translate-x-1 group-hover:text-[#A7BDF5] group-focus-visible:translate-x-1 group-focus-visible:text-[#A7BDF5] motion-reduce:transition-none`
+                      : "text-[15px] font-bold leading-6 md:text-lg"
+                }
+                style={
+                  isHomeCoverNavigation
+                    ? { fontVariationSettings: '"wdth" 115' }
+                    : undefined
                 }
               >
                 {item.label}
@@ -195,7 +205,11 @@ export default function Navbar() {
           aria-label="Main navigation"
           className={`${
             mobileOpen ? "mt-3 flex" : "hidden"
-          } flex-col items-end gap-1`}
+          } flex-col ${
+            isHomeCoverNavigation
+              ? "w-[84vw] max-w-[340px] items-start gap-6"
+              : "items-end gap-0.5"
+          }`}
         >
           {navigationItems.map((item) => {
             const isActive = pathname === item.href;
@@ -211,15 +225,20 @@ export default function Navbar() {
                     setFounderCoverVisible(false);
                   }
                 }}
-                className={`border-b border-[#6381CE]/50 px-1 py-1 text-[13px] leading-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6381CE] ${
-                  isCompactNavigation
-                    ? isActive
-                      ? "font-semibold text-[#6381CE]"
-                      : "text-[#6381CE]"
-                    : isActive
-                      ? "font-semibold text-white hover:text-white"
-                      : "text-[#A9C9FF] hover:text-white"
+                className={`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6381CE] ${
+                  isHomeCoverNavigation
+                    ? `${homeCoverFont.className} block w-full text-left text-[clamp(1.5rem,5.5vw,1.75rem)] font-black leading-[1.1] tracking-[-0.5px] text-white transition-[color,translate] duration-300 hover:translate-x-1 hover:text-[#A7BDF5] focus-visible:translate-x-1 focus-visible:text-[#A7BDF5] motion-reduce:transition-none`
+                    : `border-b border-[#6381CE]/50 px-1 py-1 text-[13px] leading-5 transition-colors ${
+                        isCompactNavigation
+                          ? "font-bold text-[#6381CE] hover:text-[#6381CE]"
+                          : "font-bold text-white hover:text-white"
+                      }`
                 }`}
+                style={
+                  isHomeCoverNavigation
+                    ? { fontVariationSettings: '"wdth" 115' }
+                    : undefined
+                }
               >
                 {item.label}
               </Link>

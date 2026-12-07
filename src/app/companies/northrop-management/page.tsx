@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import InstitutionDetailsPage from "@/components/home/InstitutionDetailsPage";
+import NorthropManagementDetails from "@/components/home/NorthropManagementDetails";
 import { companiesPageContent } from "@/data/companiesPage";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NorthropManagementPage() {
   return (
-    <InstitutionDetailsPage
+    <NorthropManagementDetails
       content={companiesPageContent.northropManagementAbout}
       websiteHref="https://northropindia.com/"
     />

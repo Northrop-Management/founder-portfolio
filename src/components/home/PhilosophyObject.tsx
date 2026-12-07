@@ -11,13 +11,17 @@ const Philosophy3D = dynamic(() => import("./Philosophy3D"), {
 export default function PhilosophyObject({
   type,
   active,
+  upright = false,
 }: {
   type: PhilosophyObjectType;
   active: boolean;
+  upright?: boolean;
 }) {
   return (
     <div aria-hidden="true" className="h-full w-full">
-      {active ? <Philosophy3D type={type} active={active} /> : null}
+      {active ? (
+        <Philosophy3D type={type} active={active} upright={upright} />
+      ) : null}
     </div>
   );
 }

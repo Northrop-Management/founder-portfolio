@@ -1,21 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float } from "@react-three/drei";
 import { motion, useReducedMotion } from "motion/react";
 import * as THREE from "three";
 
 import type { PhilosophyObjectType } from "@/data/philosophy.data";
 import useCanvasDpr from "./useCanvasDpr";
+import PhilosophyThemeObject from "./PhilosophyThemeObject";
 
-interface Props {
+interface ObjectModelProps {
   type: PhilosophyObjectType;
   active: boolean;
-}
-
-interface ObjectModelProps extends Props {
   reduceMotion: boolean;
+  upright: boolean;
 }
 
 const chessKingProfile = [
@@ -161,17 +160,45 @@ function ObjectModel({
   type,
   active,
   reduceMotion,
+  upright,
 }: ObjectModelProps) {
   const group = useRef<THREE.Group>(null);
+  const invalidate = useThree((state) => state.invalidate);
   const keepUpright =
     type === "india" ||
     type === "comfort" ||
     type === "competition" ||
     type === "standards";
 
+  useLayoutEffect(() => {
+    const object = group.current;
+    if (!object) return;
+
+    if (upright) object.rotation.set(0, 0, 0);
+    object.scale.setScalar(1);
+    if (upright) object.position.set(0, 0, 0);
+    const bounds = new THREE.Box3().setFromObject(object);
+    const size = bounds.getSize(new THREE.Vector3());
+    const center = bounds.getCenter(new THREE.Vector3());
+    const largestDimension = Math.max(size.x, size.y, size.z);
+
+    if (largestDimension > 0) {
+      const uniformScale = (upright ? 3 : 2.5) / largestDimension;
+      object.scale.setScalar(uniformScale);
+      if (upright) {
+        object.position.set(
+          -center.x * uniformScale,
+          -center.y * uniformScale,
+          -center.z * uniformScale,
+        );
+      }
+    }
+    invalidate();
+  }, [invalidate, type, upright]);
+
   useFrame((state, delta) => {
     const object = group.current;
-    if (!object || reduceMotion || !active) return;
+    if (!object || reduceMotion || !active || upright) return;
 
     object.rotation.x = THREE.MathUtils.damp(
       object.rotation.x,
@@ -194,9 +221,20 @@ function ObjectModel({
 
   const model = (
     <group ref={group}>
+      {upright ? (
+        <PhilosophyThemeObject
+          type={type}
+          active={active}
+          reduceMotion={reduceMotion}
+        />
+      ) : (
+        <>
       {type === "competence" && (
-        <group rotation={[0.28, -0.2, 0.1]}>
-          <mesh position={[-0.32, 0, 0]} rotation={[0.18, 0.2, 0]}>
+        <group rotation={upright ? [0, 0, 0] : [0.28, -0.2, 0.1]}>
+          <mesh
+            position={[-0.32, 0, 0]}
+            rotation={upright ? [0, 0, 0] : [0.18, 0.2, 0]}
+          >
             <torusGeometry args={[0.9, 0.105, 28, 96]} />
             <meshPhysicalMaterial
               color="#527FDF"
@@ -205,7 +243,10 @@ function ObjectModel({
               clearcoat={1}
             />
           </mesh>
-          <mesh position={[0.32, 0.06, 0.12]} rotation={[1.15, 0.28, 0.6]}>
+          <mesh
+            position={[0.32, 0.06, 0.12]}
+            rotation={upright ? [0, 0, 0] : [1.15, 0.28, 0.6]}
+          >
             <torusGeometry args={[0.82, 0.09, 28, 96]} />
             <meshPhysicalMaterial
               color="#DCEBFF"
@@ -222,7 +263,7 @@ function ObjectModel({
       )}
 
       {type === "building" && (
-        <group rotation={[0.18, -0.32, 0]}>
+        <group rotation={upright ? [0, 0, 0] : [0.18, -0.32, 0]}>
           {[
             { x: -0.7, y: -0.5, z: 0, scale: [0.72, 0.7, 0.68] },
             { x: 0.05, y: -0.5, z: 0.15, scale: [0.72, 0.7, 0.72] },
@@ -254,7 +295,7 @@ function ObjectModel({
       )}
 
       {type === "competition" && (
-        <group rotation={[0, -0.18, 0]}>
+        <group rotation={upright ? [0, 0, 0] : [0, -0.18, 0]}>
           {[
             [-1.25, -0.82, -0.1],
             [-0.8, -0.82, -0.35],
@@ -273,7 +314,7 @@ function ObjectModel({
       )}
 
       {type === "standards" && (
-        <group rotation={[0.08, -0.24, 0]}>
+        <group rotation={upright ? [0, 0, 0] : [0.08, -0.24, 0]}>
           {[-1.05, -0.52, 0, 0.52, 1.05].map((x, index) => (
             <mesh
               key={x}
@@ -302,7 +343,7 @@ function ObjectModel({
       )}
 
       {type === "comfort" && (
-        <group rotation={[0.2, -0.32, 0]}>
+        <group rotation={upright ? [0, 0, 0] : [0.2, -0.32, 0]}>
           <GlassCubeFrame />
           <mesh position={[0, 0.56, 0.06]} castShadow>
             <sphereGeometry args={[0.52, 48, 48]} />
@@ -318,7 +359,7 @@ function ObjectModel({
       )}
 
       {type === "institutions" && (
-        <group rotation={[0.08, -0.26, 0]}>
+        <group rotation={upright ? [0, 0, 0] : [0.08, -0.26, 0]}>
           {[-1.08, -0.38, 0.38, 1.08].map((x, index) => (
             <mesh key={x} position={[x, -0.12, 0]} castShadow>
               <cylinderGeometry args={[0.13, 0.16, 1.85, 32]} />
@@ -351,8 +392,12 @@ function ObjectModel({
       )}
 
       {type === "failure" && (
-        <group rotation={[0.22, -0.3, 0]}>
-          <mesh position={[0, 0, 0]} rotation={[0.12, 0.2, 0]} castShadow>
+        <group rotation={upright ? [0, 0, 0] : [0.22, -0.3, 0]}>
+          <mesh
+            position={[0, 0, 0]}
+            rotation={upright ? [0, 0, 0] : [0.12, 0.2, 0]}
+            castShadow
+          >
             <boxGeometry args={[0.95, 0.95, 0.95]} />
             <meshPhysicalMaterial
               color="#6381CE"
@@ -370,11 +415,9 @@ function ObjectModel({
           ].map((fragment, index) => (
             <mesh
               key={index}
-              position={
-                fragment.position as [number, number, number]
-              }
+              position={fragment.position as [number, number, number]}
               rotation={
-                fragment.rotation as [number, number, number]
+                upright ? [0, 0, 0] : (fragment.rotation as [number, number, number])
               }
               castShadow
             >
@@ -395,8 +438,8 @@ function ObjectModel({
       )}
 
       {type === "wealth" && (
-        <group rotation={[0.22, -0.28, 0]}>
-          <mesh rotation={[0.9, 0.2, 0.45]}>
+        <group rotation={upright ? [0, 0, 0] : [0.22, -0.28, 0]}>
+          <mesh rotation={upright ? [0, 0, 0] : [0.9, 0.2, 0.45]}>
             <torusGeometry args={[0.9, 0.14, 32, 100]} />
             <meshPhysicalMaterial
               color="#6381CE"
@@ -407,7 +450,10 @@ function ObjectModel({
               clearcoat={1}
             />
           </mesh>
-          <mesh position={[0.95, 0.85, 0.18]} rotation={[0.25, 0.3, 0.2]}>
+          <mesh
+            position={[0.95, 0.85, 0.18]}
+            rotation={upright ? [0, 0, 0] : [0.25, 0.3, 0.2]}
+          >
             <octahedronGeometry args={[0.34, 0]} />
             <meshPhysicalMaterial
               color="#DCEBFF"
@@ -424,7 +470,7 @@ function ObjectModel({
       )}
 
       {type === "technology" && (
-        <group rotation={[0.12, -0.24, 0]}>
+        <group rotation={upright ? [0, 0, 0] : [0.12, -0.24, 0]}>
           {(
             [
               [-1.05, 0.72, 0.12],
@@ -437,7 +483,10 @@ function ObjectModel({
           ).map((position, index) => (
             <group key={index}>
               <Connector start={[0, 0, 0]} end={position} />
-              <mesh position={position} rotation={[0.25, 0.3, 0.2]}>
+              <mesh
+                position={position}
+                rotation={upright ? [0, 0, 0] : [0.25, 0.3, 0.2]}
+              >
                 <boxGeometry args={[0.5, 0.5, 0.5]} />
                 <meshPhysicalMaterial
                   color={index % 2 === 0 ? "#DCEBFF" : "#6381CE"}
@@ -467,7 +516,7 @@ function ObjectModel({
       )}
 
       {type === "india" && (
-        <group rotation={[0.12, -0.32, 0]}>
+        <group rotation={upright ? [0, 0, 0] : [0.12, -0.32, 0]}>
           {[0.55, 0.9, 1.28, 1.7, 2.15].map((height, index) => (
             <group
               key={height}
@@ -490,12 +539,14 @@ function ObjectModel({
           ))}
         </group>
       )}
+        </>
+      )}
     </group>
   );
 
   return (
     <group>
-      {reduceMotion ? (
+      {reduceMotion || upright ? (
         model
       ) : (
         <Float
@@ -510,7 +561,15 @@ function ObjectModel({
   );
 }
 
-export default function Philosophy3D({ type, active }: Props) {
+export default function Philosophy3D({
+  type,
+  active,
+  upright = false,
+}: {
+  type: PhilosophyObjectType;
+  active: boolean;
+  upright?: boolean;
+}) {
   const reduceMotion = useReducedMotion();
   const dpr = useCanvasDpr();
   const [displayedType, setDisplayedType] = useState(type);
@@ -542,15 +601,14 @@ export default function Philosophy3D({ type, active }: Props) {
         initial={false}
         animate={
           transitionPhase === "exit"
-            ? { opacity: 0, scale: 0.9, rotateY: 7 }
-            : { opacity: 1, scale: 1, rotateY: 0 }
+            ? { opacity: 0 }
+            : { opacity: 1 }
         }
         transition={{
           duration: reduceMotion ? 0 : transitionPhase === "exit" ? 0.18 : 0.32,
           ease: transitionPhase === "exit" ? "easeIn" : "easeOut",
         }}
         onAnimationComplete={handleTransitionComplete}
-        style={{ transformPerspective: 800, transformOrigin: "center" }}
       >
         <Canvas
           frameloop={reduceMotion ? "demand" : "always"}
@@ -575,6 +633,7 @@ export default function Philosophy3D({ type, active }: Props) {
             type={displayedType}
             active={active}
             reduceMotion={Boolean(reduceMotion)}
+            upright={upright}
           />
         </Canvas>
       </motion.div>

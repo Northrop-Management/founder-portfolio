@@ -28,32 +28,6 @@ export default function About() {
       className="min-h-[100svh] bg-[#F8F8F6] px-5 py-8 text-[#151515] sm:px-8 md:px-12 md:py-10 lg:px-16"
     >
       <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-[1440px] flex-col">
-        <header className="grid gap-5 border-b border-[#D9DDE3] pb-6 sm:grid-cols-2 sm:items-end">
-          <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-[360px] text-sm leading-6 text-[#555D6B] sm:text-base"
-          >
-            A perspective shaped by experience, guided by integrity.
-          </motion.p>
-          <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{
-              duration: 0.65,
-              delay: reduceMotion ? 0 : 0.1,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="max-w-[400px] text-sm leading-6 text-[#555D6B] sm:justify-self-end sm:text-right sm:text-base"
-          >
-            Building institutions that create lasting value through responsible
-            ambition.
-          </motion.p>
-        </header>
-
         <div className="mt-9 grid flex-1 items-center gap-x-8 gap-y-10 md:grid-cols-2 md:gap-x-10 lg:mt-10 lg:grid-cols-[minmax(0,25fr)_minmax(0,35fr)_minmax(0,40fr)] lg:gap-x-8 xl:gap-x-10">
           <div className="order-1 flex flex-col justify-center md:col-span-2 lg:col-span-1">
             <p className="mb-5 text-[11px] font-semibold tracking-[0.22em] text-[#607FC5]">

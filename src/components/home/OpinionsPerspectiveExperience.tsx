@@ -134,8 +134,13 @@ function PerspectiveNavigation({
               aria-current={isActive ? "step" : undefined}
               aria-controls={`selected-perspective-panel-${opinion.id}`}
               onClick={() => onSelect(index)}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse" || event.pointerType === "pen") {
+                  onSelect(index);
+                }
+              }}
               onKeyDown={(event) => handleKeyDown(event, index)}
-              className={`group relative flex shrink-0 items-center gap-3 border-b border-[#E2E5EA] px-3 text-left transition-colors duration-300 motion-reduce:transition-none ${
+              className={`group relative flex shrink-0 cursor-pointer items-center gap-3 border-b border-[#E2E5EA] px-3 text-left transition-colors duration-300 motion-reduce:transition-none ${
                 compact
                   ? "min-h-[58px] min-w-[190px]"
                   : "min-h-[61px] w-full px-4"

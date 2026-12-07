@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   contactData,
   contactSubmissionEndpoint,
@@ -23,7 +23,6 @@ const fieldListVariants = {
 };
 
 export default function ContactForm() {
-  const reduceMotion = Boolean(useReducedMotion());
   const [isSending, setIsSending] = useState(false);
   const [feedback, setFeedback] = useState<{
     type: "error" | "success";
@@ -70,7 +69,7 @@ export default function ContactForm() {
       id="contact-form"
       onSubmit={handleSubmit}
       aria-busy={isSending}
-      initial={reduceMotion ? false : "hidden"}
+      initial={false}
       animate="visible"
       variants={{
         hidden: { opacity: 0, y: 22 },
@@ -80,32 +79,20 @@ export default function ContactForm() {
           transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
         },
       }}
-      className="w-full max-w-[560px] scroll-mt-24 md:justify-self-end"
+      className="w-full scroll-mt-24"
     >
-      <motion.p
-        variants={fieldVariants}
-        className="text-xs font-medium uppercase tracking-[0.16em] text-[#7188D2]"
-      >
-        {contactData.formEyebrow}
-      </motion.p>
       <motion.h2
         variants={fieldVariants}
-        className="mt-4 text-[clamp(1.35rem,2.4vw,1.65rem)] font-semibold leading-tight tracking-[-0.035em] text-[#17181D]"
+        className="text-[clamp(1.4rem,2.4vw,1.75rem)] font-semibold leading-tight tracking-[-0.04em] text-[#17181D]"
       >
         {contactData.formTitle}
       </motion.h2>
-      <motion.p
-        variants={fieldVariants}
-        className="mt-3 text-sm leading-6 text-[#687180]"
-      >
-        {contactData.formDescription}
-      </motion.p>
 
       <motion.div
-        initial={reduceMotion ? false : "hidden"}
+        initial={false}
         animate="visible"
         variants={fieldListVariants}
-        className="mt-5 space-y-3.5"
+        className="mt-6 space-y-4"
       >
         {contactData.fields.map((field) => (
           <motion.div key={field.id} variants={fieldVariants}>
@@ -125,7 +112,7 @@ export default function ContactForm() {
                 maxLength={field.maxLength}
                 required
                 rows={3}
-                className="min-h-[84px] w-full resize-y border-0 border-b border-[#C8CDD5] bg-transparent p-0 pb-2 text-sm leading-6 text-[#17181D] outline-none transition-colors duration-200 placeholder:text-[#9AA0AA] focus:border-[#7188D2] focus:ring-0"
+                className="min-h-[96px] w-full resize-y rounded-lg border border-[#D9DDE4] bg-white px-3.5 py-3 text-sm leading-6 text-[#17181D] outline-none transition-colors duration-200 placeholder:text-[#9298A3] focus:border-[#7188D2] focus:ring-2 focus:ring-[#7188D2]/20"
               />
             ) : (
               <input
@@ -137,7 +124,7 @@ export default function ContactForm() {
                 minLength={"minLength" in field ? field.minLength : undefined}
                 maxLength={field.maxLength}
                 required
-                className="h-10 w-full rounded-none border-0 border-b border-[#C8CDD5] bg-transparent px-0 text-sm text-[#17181D] outline-none transition-colors duration-200 placeholder:text-[#9AA0AA] focus:border-[#7188D2] focus:ring-0"
+                className="h-[50px] w-full rounded-lg border border-[#D9DDE4] bg-white px-3.5 text-sm text-[#17181D] outline-none transition-colors duration-200 placeholder:text-[#9298A3] focus:border-[#7188D2] focus:ring-2 focus:ring-[#7188D2]/20"
               />
             )}
           </motion.div>
@@ -146,12 +133,12 @@ export default function ContactForm() {
 
       <motion.div
         variants={fieldVariants}
-        className="mt-5 border-t border-[#D9DDE3] pt-4"
+        className="mt-5"
       >
         <button
           type="submit"
           disabled={isSending}
-          className="group flex h-[58px] w-[180px] items-center justify-between bg-[#111111] px-4 text-xs font-medium uppercase tracking-[0.025em] text-white transition-colors duration-200 hover:bg-[#272727] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7188D2] disabled:cursor-wait disabled:opacity-70"
+          className="group flex h-[54px] w-full items-center justify-between rounded-lg bg-[#171B27] px-4 text-xs font-medium uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-[#252B3A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7188D2] disabled:cursor-wait disabled:opacity-70"
         >
           <span>
             {isSending ? contactData.sendingLabel : contactData.submitLabel}

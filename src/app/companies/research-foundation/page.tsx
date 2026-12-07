@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import InstitutionDetailsPage from "@/components/home/InstitutionDetailsPage";
-import { companiesPageContent } from "@/data/companiesPage";
+import NorthropResearchFoundationDetails from "@/components/home/NorthropResearchFoundationDetails";
 
 export const metadata: Metadata = {
   title: "Northrop Research Foundation | Companies",
@@ -9,10 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function ResearchFoundationPage() {
-  return (
-    <InstitutionDetailsPage
-      content={companiesPageContent.researchFoundationAbout}
-      websiteHref="https://northropindia.com/"
-    />
-  );
+  return <NorthropResearchFoundationDetails />;
 }

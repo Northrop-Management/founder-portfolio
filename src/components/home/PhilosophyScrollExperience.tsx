@@ -4,14 +4,12 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   AnimatePresence,
   motion,
-  useMotionValue,
   useReducedMotion,
-  useTransform,
+  useScroll,
 } from "motion/react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import PhilosophyObject from "@/components/home/PhilosophyObject";
-import PhilosophyPerspectiveSection from "@/components/home/PhilosophyPerspectiveSection";
 import {
   philosophyPageContent,
   philosophyPerspectives,
@@ -20,111 +18,16 @@ import {
 const stackedLayoutQuery =
   "(max-width: 767px), (max-width: 1023px) and (max-height: 620px)";
 
-const themeStyles = {
-  "off-white": {
-    background: "#F7F8FA",
-    text: "text-[#192233]",
-    body: "text-[#536075]",
-    label: "text-[#6381CE]",
-    grid: "rgba(99,129,206,.055)",
-    accent: "rgba(99,129,206,.12)",
-    progress: "bg-[#6381CE]",
-    progressTrack: "bg-[#C7D0DF]",
-  },
-  "pale-blue": {
-    background: "#E9EEF6",
-    text: "text-[#192233]",
-    body: "text-[#536075]",
-    label: "text-[#6381CE]",
-    grid: "rgba(99,129,206,.065)",
-    accent: "rgba(99,129,206,.16)",
-    progress: "bg-[#6381CE]",
-    progressTrack: "bg-[#C7D0DF]",
-  },
-  navy: {
-    background: "#142238",
-    text: "text-white",
-    body: "text-[#C3CEE0]",
-    label: "text-[#A9C9FF]",
-    grid: "rgba(195,206,224,.055)",
-    accent: "rgba(99,129,206,.22)",
-    progress: "bg-[#A9C9FF]",
-    progressTrack: "bg-white/25",
-  },
+const philosophyTheme = {
+  background: "#F7F8FA",
+  text: "text-[#192233]",
+  body: "text-[#536075]",
+  label: "text-[#6381CE]",
+  grid: "rgba(99,129,206,.055)",
+  accent: "rgba(99,129,206,.12)",
+  progress: "bg-[#6381CE]",
+  progressTrack: "bg-[#C7D0DF]",
 } as const;
-
-const backgroundStops = [
-  0,
-  0.05,
-  ...Array.from({ length: 9 }, (_, index) => (index + 1.5) / 10),
-  1,
-];
-
-const backgroundColors = [
-  themeStyles[philosophyPerspectives[0].background].background,
-  themeStyles[philosophyPerspectives[0].background].background,
-  ...philosophyPerspectives.slice(1).map(
-    (perspective) => themeStyles[perspective.background].background,
-  ),
-  themeStyles[philosophyPerspectives.at(-1)!.background].background,
-];
-
-function getSceneVariants(reduceMotion: boolean) {
-  return {
-    enter: (direction: number) => ({
-      opacity: 0,
-      y: direction > 0 ? 12 : -12,
-    }),
-    center: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: reduceMotion ? 0 : 0.3,
-        ease: [0.22, 1, 0.36, 1] as const,
-        delayChildren: reduceMotion ? 0 : 0.04,
-        staggerChildren: reduceMotion ? 0 : 0.09,
-      },
-    },
-    exit: (direction: number) => ({
-      opacity: 0,
-      y: direction > 0 ? -12 : 12,
-      transition: {
-        duration: reduceMotion ? 0 : 0.22,
-        ease: [0.4, 0, 1, 1] as const,
-        staggerChildren: reduceMotion ? 0 : 0.035,
-        staggerDirection: -1,
-      },
-    }),
-  };
-}
-
-function getTextVariants(reduceMotion: boolean) {
-  return {
-    enter: (direction: number) => ({
-      opacity: 0,
-      y: direction > 0 ? 30 : -30,
-      filter: "blur(2px)",
-    }),
-    center: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transition: {
-        duration: reduceMotion ? 0 : 0.38,
-        ease: [0.22, 1, 0.36, 1] as const,
-      },
-    },
-    exit: (direction: number) => ({
-      opacity: 0,
-      y: direction > 0 ? -30 : 30,
-      filter: "blur(2px)",
-      transition: {
-        duration: reduceMotion ? 0 : 0.2,
-        ease: [0.4, 0, 1, 1] as const,
-      },
-    }),
-  };
-}
 
 export function PhilosophyClosingSection() {
   const { closing } = philosophyPageContent;
@@ -186,101 +89,63 @@ export default function PhilosophyScrollExperience() {
   const scrollWrapperRef = useRef<HTMLDivElement>(null);
   const activeIndexRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const reduceMotion = useReducedMotion();
-  const scrollProgress = useMotionValue(0);
+  const reduceMotion = Boolean(useReducedMotion());
+  const { scrollYProgress: scrollProgress } = useScroll({
+    target: scrollWrapperRef,
+    offset: ["start start", "end end"],
+  });
   const useStackedLayout = useSyncExternalStore(
     subscribeToLayoutChange,
     getStackedLayoutSnapshot,
     () => false,
   );
-  const backgroundColor = useTransform(
-    scrollProgress,
-    backgroundStops,
-    backgroundColors,
-  );
   const perspective = philosophyPerspectives[activeIndex];
-  const theme = themeStyles[perspective.background];
-  const objectFirst = perspective.layout === "object-left";
 
   useEffect(() => {
-    const updateScrollProgress = () => {
-      const wrapper = scrollWrapperRef.current;
-      if (!wrapper) return;
-
-      const wrapperStart = window.scrollY + wrapper.getBoundingClientRect().top;
-      const scrollDistance = Math.max(
-        1,
-        wrapper.offsetHeight - window.innerHeight,
-      );
-      const progress = Math.max(
-        0,
-        Math.min(1, (window.scrollY - wrapperStart) / scrollDistance),
-      );
+    const updateActivePerspective = (progress: number) => {
       const nextIndex = Math.min(
         philosophyPerspectives.length - 1,
         Math.floor(progress * philosophyPerspectives.length),
       );
 
-      scrollProgress.set(progress);
       if (nextIndex === activeIndexRef.current) return;
-
-      setDirection(nextIndex > activeIndexRef.current ? 1 : -1);
       activeIndexRef.current = nextIndex;
       setActiveIndex(nextIndex);
     };
 
-    updateScrollProgress();
-    window.addEventListener("scroll", updateScrollProgress, { passive: true });
-    window.addEventListener("resize", updateScrollProgress);
-
-    return () => {
-      window.removeEventListener("scroll", updateScrollProgress);
-      window.removeEventListener("resize", updateScrollProgress);
-    };
+    updateActivePerspective(scrollProgress.get());
+    return scrollProgress.on("change", updateActivePerspective);
   }, [scrollProgress]);
 
   useEffect(() => {
-    if (useStackedLayout) {
-      delete document.documentElement.dataset.philosophyTheme;
-      return;
-    }
-
-    document.documentElement.dataset.philosophyTheme =
-      perspective.background === "navy" ? "navy" : "light";
+    document.documentElement.dataset.philosophyTheme = "light";
 
     return () => {
       delete document.documentElement.dataset.philosophyTheme;
     };
-  }, [perspective.background, reduceMotion, useStackedLayout]);
-
-  if (useStackedLayout) {
-    return (
-      <>
-        {philosophyPerspectives.map((item) => (
-          <PhilosophyPerspectiveSection key={item.id} perspective={item} />
-        ))}
-      </>
-    );
-  }
+  }, []);
 
   return (
-    <div ref={scrollWrapperRef} className="relative h-[1000dvh]">
+    <div
+      ref={scrollWrapperRef}
+      className="relative h-[1000svh]"
+      style={{ backgroundColor: philosophyTheme.background }}
+    >
       <section
         aria-label="Founding perspectives"
         aria-labelledby="philosophy-current-heading"
-        className="sticky top-0 h-dvh w-full overflow-hidden"
+        className="sticky top-0 h-svh w-full overflow-hidden bg-[#F7F8FA]"
       >
-        <motion.div
+        <div
           aria-hidden="true"
           className="absolute inset-0"
-          style={{ backgroundColor }}
+          style={{ backgroundColor: philosophyTheme.background }}
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-75"
           style={{
-            backgroundImage: `linear-gradient(${theme.grid} 1px,transparent 1px),linear-gradient(90deg,${theme.grid} 1px,transparent 1px)`,
+            backgroundImage: `linear-gradient(${philosophyTheme.grid} 1px,transparent 1px),linear-gradient(90deg,${philosophyTheme.grid} 1px,transparent 1px)`,
             backgroundSize: "64px 64px",
             maskImage:
               "radial-gradient(ellipse at 70% 50%,black,transparent 74%)",
@@ -297,96 +162,94 @@ export default function PhilosophyScrollExperience() {
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-[62%] top-1/2 size-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[100px]"
-          style={{ backgroundColor: theme.accent }}
+          style={{ backgroundColor: philosophyTheme.accent }}
         />
 
-        <motion.div
-          layout
-          className="relative z-10 mx-auto grid h-full w-full max-w-[1600px] grid-cols-2 items-center gap-8 px-5 pb-32 pt-24 md:gap-10 md:px-[5%] lg:gap-14"
-          transition={{
-            layout: {
-              duration: reduceMotion ? 0 : 0.55,
-              ease: [0.22, 1, 0.36, 1],
-            },
-          }}
+        <div
+          className={`relative z-10 mx-auto h-full w-full max-w-[1600px] ${
+            useStackedLayout
+              ? "px-5 pt-[5svh] md:px-[5%]"
+              : "grid grid-cols-2 items-center gap-8 px-5 pb-32 pt-24 md:gap-10 md:px-[5%] lg:gap-14"
+          }`}
         >
-          <motion.div
-            layout="position"
-            style={{ order: objectFirst ? 1 : 2 }}
-            className="relative z-10 mx-auto aspect-square w-full max-w-[520px]"
-            transition={{
-              layout: {
-                duration: reduceMotion ? 0 : 0.55,
-                ease: [0.22, 1, 0.36, 1],
-              },
-            }}
+          <div
+            className={`z-10 min-w-0 ${
+              useStackedLayout
+                ? "absolute inset-x-5 top-[5svh] md:inset-x-[5%]"
+                : "relative h-full"
+            }`}
+          >
+            <AnimatePresence initial={false} mode="sync">
+              <motion.div
+                key={perspective.id}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.2,
+                  ease: "easeInOut",
+                }}
+                className={`absolute inset-x-0 ${
+                  useStackedLayout
+                    ? "top-0"
+                    : "top-1/2 flex h-[min(64svh,34rem)] -translate-y-1/2 flex-col justify-center"
+                }`}
+              >
+                <div
+                  className={`flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.25em] md:text-xs ${philosophyTheme.label}`}
+                >
+                  <span className="h-px w-8 bg-current" aria-hidden="true" />
+                  <span>{perspective.number} / PERSPECTIVE</span>
+                </div>
+                <h1
+                  id="philosophy-current-heading"
+                  className={`min-h-[2.04em] max-w-[680px] font-semibold leading-[1.02] tracking-[-0.055em] ${philosophyTheme.text} ${
+                    useStackedLayout
+                      ? "mt-4 text-[clamp(1.9rem,8vw,3rem)]"
+                      : "mt-7 text-[clamp(2.4rem,5vw,4.5rem)]"
+                  }`}
+                >
+                  <span>{perspective.title.slice(0, 3)}</span>
+                  <span className="text-[#6381CE]">
+                    {perspective.title.slice(3)}
+                  </span>
+                </h1>
+                <p
+                  className={`max-w-[620px] ${philosophyTheme.body} ${
+                    useStackedLayout
+                      ? "mt-4 text-[clamp(0.75rem,2.2svh,1rem)] leading-[1.55]"
+                      : "mt-6 min-h-[18em] text-base leading-[1.8] md:text-lg"
+                  }`}
+                >
+                  {perspective.description}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <div
+            className={`z-10 ${
+              useStackedLayout
+                ? "absolute bottom-[10%] left-1/2 aspect-square w-[min(36vw,190px)] -translate-x-1/2"
+                : "relative mx-auto aspect-square w-full max-w-[520px]"
+            }`}
           >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute bottom-[12%] left-1/2 h-12 w-[62%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse,rgba(25,34,51,.18)_0%,rgba(99,129,206,.08)_42%,transparent_74%)] blur-lg"
             />
-            <PhilosophyObject type={perspective.objectType} active />
-          </motion.div>
-
-          <div
-            className="relative z-10 flex min-w-0 flex-col justify-center"
-            style={{ order: objectFirst ? 2 : 1 }}
-          >
-            <AnimatePresence initial={false} mode="wait" custom={direction}>
-              <motion.div
-                key={perspective.id}
-                custom={direction}
-                variants={getSceneVariants(Boolean(reduceMotion))}
-                initial="enter"
-                animate="center"
-                exit="exit"
-              >
-                <motion.div
-                  custom={direction}
-                  variants={getTextVariants(Boolean(reduceMotion))}
-                  className={`flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.25em] md:text-xs ${theme.label}`}
-                >
-                  <span
-                    className="h-px w-8 bg-current"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {perspective.number} / PERSPECTIVE
-                  </span>
-                </motion.div>
-                <motion.h1
-                  id="philosophy-current-heading"
-                  custom={direction}
-                  variants={getTextVariants(Boolean(reduceMotion))}
-                  className={`mt-7 max-w-[680px] text-[clamp(2.4rem,5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.055em] ${theme.text}`}
-                >
-                  <span>{perspective.title.slice(0, 3)}</span>
-                  <span
-                    className={
-                      perspective.background === "navy"
-                        ? "text-[#A9C9FF]"
-                        : "text-[#6381CE]"
-                    }
-                  >
-                    {perspective.title.slice(3)}
-                  </span>
-                </motion.h1>
-                <motion.p
-                  custom={direction}
-                  variants={getTextVariants(Boolean(reduceMotion))}
-                  className={`mt-6 max-w-[620px] text-base leading-[1.8] md:text-lg ${theme.body}`}
-                >
-                  {perspective.description}
-                </motion.p>
-              </motion.div>
-            </AnimatePresence>
+            <PhilosophyObject
+              type={perspective.objectType}
+              active
+              upright
+            />
           </div>
-        </motion.div>
+        </div>
 
         <div className="absolute inset-x-5 bottom-5 z-20 mx-auto max-w-[1500px] md:inset-x-[5%]">
           <div className="mb-3 flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.18em] md:text-xs">
-            <span className={theme.label}>Scroll to explore ↓</span>
-            <span className={theme.label}>
+            <span className={philosophyTheme.label}>Scroll to explore ↓</span>
+            <span className={philosophyTheme.label}>
               {String(activeIndex + 1).padStart(2, "0")} /{" "}
               {String(philosophyPerspectives.length).padStart(2, "0")}
             </span>
@@ -398,11 +261,11 @@ export default function PhilosophyScrollExperience() {
             aria-valuemax={philosophyPerspectives.length}
             aria-valuenow={activeIndex + 1}
             aria-valuetext={`Perspective ${activeIndex + 1} of ${philosophyPerspectives.length}`}
-            className={`relative h-[3px] overflow-hidden ${theme.progressTrack}`}
+            className={`relative h-[3px] overflow-hidden ${philosophyTheme.progressTrack}`}
           >
             <motion.div
               aria-hidden="true"
-              className={`absolute inset-0 origin-left ${theme.progress}`}
+              className={`absolute inset-0 origin-left ${philosophyTheme.progress}`}
               style={{ scaleX: scrollProgress }}
             />
           </div>
