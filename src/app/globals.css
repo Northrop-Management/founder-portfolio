@@ -144,24 +144,62 @@ body {
   }
 }
 
-.opinions-hero-background {
-  transform: scale(1.04);
-  transform-origin: center;
-  animation: opinions-hero-zoom 28s ease-in-out infinite alternate;
-  will-change: transform;
+.institution-card::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    220px circle at var(--spotlight-x, 50%) var(--spotlight-y, 0%),
+    rgb(99 129 206 / 11%),
+    transparent 72%
+  );
+  content: "";
+  opacity: 0;
+  transition: opacity 300ms ease;
 }
 
-@keyframes opinions-hero-zoom {
-  from {
-    transform: scale(1.04);
-  }
-  to {
-    transform: scale(1.13);
+.institution-card::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(99 129 206 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(99 129 206 / 5%) 1px, transparent 1px);
+  background-size: 24px 24px;
+  content: "";
+  opacity: 0.45;
+  mask-image: radial-gradient(ellipse at bottom right, black, transparent 68%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .institution-card:hover::before {
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .opinions-hero-background {
-    animation: none;
+  .institution-card,
+  .institution-card::before,
+  .institution-card::after {
+    transition-duration: 0.01ms !important;
   }
+}
+
+html[data-philosophy-theme="navy"] nav[aria-label="Main navigation"] a > span:first-child {
+  color: #d4ddf0;
+}
+
+html[data-philosophy-theme="navy"] nav[aria-label="Main navigation"] a[aria-current="page"] > span:first-child {
+  color: #a9c9ff;
+}
+
+html[data-philosophy-theme="navy"] nav[aria-label="Main navigation"] a > span:last-child {
+  background-color: rgb(195 206 224 / 72%);
+}
+
+html[data-philosophy-theme="navy"] nav[aria-label="Main navigation"] a[aria-current="page"] > span:last-child,
+html[data-philosophy-theme="navy"] nav[aria-label="Main navigation"] a:hover > span:last-child {
+  background-color: #a9c9ff;
 }

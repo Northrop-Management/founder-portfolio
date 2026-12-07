@@ -25,7 +25,7 @@ const themeStyles = {
     accent: "rgba(99,129,206,.16)",
   },
   navy: {
-    background: "bg-[#192233]",
+    background: "bg-[#142238]",
     text: "text-white",
     body: "text-[#C3CEE0]",
     label: "text-[#A9C9FF]",

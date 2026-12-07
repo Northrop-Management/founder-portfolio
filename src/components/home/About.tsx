@@ -1,213 +1,334 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
 import { aboutData } from "@/data/about";
+import { heroData } from "@/data/hero";
+
+const supportingWords = ["LEADERSHIP", "PERSPECTIVE", "IMPACT"];
 
 export default function About() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = Boolean(useReducedMotion());
+  const portraitRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: portraitRef,
+    offset: ["start end", "end start"],
+  });
+  const portraitY = useTransform(scrollYProgress, [0, 1], [10, -10]);
+  const designation = heroData.label
+    .replace(" · ", ", ")
+    .toLowerCase();
 
   return (
     <section
       id="about"
-      className="relative z-20 overflow-hidden bg-[#FAFAF8] px-6 py-24 text-[#142238] md:px-10 md:py-28 lg:px-16"
+      aria-labelledby="about-heading"
+      className="min-h-[100svh] bg-[#F8F8F6] px-5 py-8 text-[#151515] sm:px-8 md:px-12 md:py-10 lg:px-16"
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-35"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(82,127,223,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(82,127,223,.06) 1px,transparent 1px)",
-          backgroundSize: "72px 72px",
-          maskImage:
-            "linear-gradient(to bottom,transparent,black 12%,transparent 58%)",
-        }}
-      />
-
-      <div className="relative mx-auto max-w-[1280px]">
-        <motion.div
-          aria-hidden="true"
-          animate={reduceMotion ? {} : { opacity: [0.45, 0.7, 0.45] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute right-0 top-0 z-0 hidden h-[76px] w-[76px] sm:block md:h-[92px] md:w-[92px]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle,#182238 1.35px,transparent 1.6px)",
-            backgroundSize: "11px 11px",
-            maskImage:
-              "linear-gradient(135deg,black 0%,black 58%,transparent 100%)",
-          }}
-        />
-
-        {/* Level 1: portrait and content */}
-        <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
-          {/* Left: portrait */}
-          <div className="relative flex min-h-[380px] items-center justify-center pt-10 md:min-h-[500px] md:pt-12 lg:min-h-[520px]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-[-18px] inset-y-[-6px] z-0 opacity-90"
-              style={{
-                backgroundImage:
-                  "linear-gradient(rgba(82,127,223,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(82,127,223,.16) 1px,transparent 1px),linear-gradient(135deg,rgba(229,237,247,.88),rgba(250,250,248,.5))",
-                backgroundSize: "28px 28px,28px 28px,100% 100%",
-                maskImage:
-                  "linear-gradient(90deg,black 0%,black 78%,transparent 100%)",
-              }}
-            />
-            <p className="absolute left-0 top-0 z-10 text-[9px] font-medium uppercase tracking-[0.3em] text-[#7184A3]">
-              {aboutData.portraitCaption}
-            </p>
-            <div
-              aria-hidden="true"
-              className="absolute h-[300px] w-[300px] rounded-full bg-[radial-gradient(circle,#DCE7F5_0%,#E8EFF8_58%,rgba(250,250,248,0)_73%)] md:h-[430px] md:w-[430px] lg:h-[450px] lg:w-[450px]"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute h-[300px] w-[300px] rounded-full bg-[radial-gradient(circle,rgba(82,127,223,.13),transparent_68%)] blur-xl md:h-[430px] md:w-[430px]"
-            />
-
-            <motion.div
-              aria-hidden="true"
-              animate={reduceMotion ? {} : { rotate: 360 }}
-              transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
-              className="absolute z-10 h-[270px] w-[270px] rounded-full border border-dashed border-[#527FDF]/45 md:h-[410px] md:w-[410px]"
-            >
-              <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#527FDF] shadow-[0_0_10px_rgba(82,127,223,.45)]" />
-              <span className="absolute bottom-[12%] right-[10%] h-1.5 w-1.5 rounded-full bg-[#527FDF]/70" />
-            </motion.div>
-
-            <motion.div
-              aria-hidden="true"
-              animate={reduceMotion ? {} : { rotate: -360 }}
-              transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
-              className="absolute z-10 h-[250px] w-[250px] rounded-full border border-[#527FDF]/35 md:h-[380px] md:w-[380px]"
-            />
-
-            <motion.div
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-20 h-[238px] w-[238px] overflow-hidden rounded-full border border-white shadow-[0_24px_55px_rgba(20,34,56,.14)] md:h-[350px] md:w-[350px]"
-            >
-              <Image
-                src={aboutData.image}
-                alt="Ashish Chaudhary"
-                fill
-                sizes="(max-width: 767px) 238px, 350px"
-                className="object-cover"
-              />
-            </motion.div>
-
-            {aboutData.floatingCards.map((card, index) => (
-              <motion.div
-                key={card.label}
-                animate={
-                  reduceMotion
-                    ? {}
-                    : { y: index === 0 ? [0, -6, 0] : [0, 6, 0] }
-                }
-                transition={{
-                  duration: index === 0 ? 5.5 : 6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className={`absolute z-30 w-[148px] rounded-md px-3 py-3 shadow-[0_12px_30px_rgba(20,34,56,.12)] md:w-[190px] md:px-4 md:py-3 ${
-                  index === 0
-                    ? "right-[-2px] top-12 border border-[#DCE3ED] border-t-2 border-t-[#527FDF] bg-white md:right-2 md:top-14"
-                    : "bottom-7 left-[-2px] border border-[#142238] bg-[#182238] md:bottom-10 md:left-0"
-                }`}
-              >
-                <p
-                  className={`text-[8px] font-semibold uppercase tracking-[0.16em] md:text-[9px] ${
-                    index === 0 ? "text-[#527FDF]" : "text-[#BFD0F2]"
-                  }`}
-                >
-                  {card.label}
-                </p>
-                <p
-                  className={`mt-1 text-[11px] font-semibold md:mt-2 md:text-sm ${
-                    index === 0 ? "text-[#142238]" : "text-white"
-                  }`}
-                >
-                  {card.value}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Right: content */}
-          <motion.div
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full max-w-[650px]"
+      <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-[1440px] flex-col">
+        <header className="grid gap-5 border-b border-[#D9DDE3] pb-6 sm:grid-cols-2 sm:items-end">
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-[360px] text-sm leading-6 text-[#555D6B] sm:text-base"
           >
-            <motion.p
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55 }}
-              className="mb-4 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.28em] text-[#527FDF]"
-            >
-              <span aria-hidden="true" className="h-px w-9 bg-[#527FDF]" />
-              {aboutData.label}
-            </motion.p>
+            A perspective shaped by experience, guided by integrity.
+          </motion.p>
+          <motion.p
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{
+              duration: 0.65,
+              delay: reduceMotion ? 0 : 0.1,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="max-w-[400px] text-sm leading-6 text-[#555D6B] sm:justify-self-end sm:text-right sm:text-base"
+          >
+            Building institutions that create lasting value through responsible
+            ambition.
+          </motion.p>
+        </header>
 
+        <div className="mt-9 grid flex-1 items-center gap-x-8 gap-y-10 md:grid-cols-2 md:gap-x-10 lg:mt-10 lg:grid-cols-[minmax(0,25fr)_minmax(0,35fr)_minmax(0,40fr)] lg:gap-x-8 xl:gap-x-10">
+          <div className="order-1 flex flex-col justify-center md:col-span-2 lg:col-span-1">
+            <p className="mb-5 text-[11px] font-semibold tracking-[0.22em] text-[#607FC5]">
+              THE INDIVIDUAL
+            </p>
             <motion.h2
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.08 }}
-              className="text-[clamp(2.2rem,6.8vw,3rem)] font-semibold leading-[1.04] tracking-[-0.045em] lg:text-[clamp(2.75rem,4vw,3.5rem)]"
+              id="about-heading"
+              initial={reduceMotion ? false : "hidden"}
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.65 }}
+              variants={{
+                hidden: {},
+                visible: {
+                  transition: { staggerChildren: reduceMotion ? 0 : 0.12 },
+                },
+              }}
+              className="text-[clamp(4.5rem,31vw,5.5rem)] font-bold leading-[0.95] tracking-[0.015em] text-[#151515] lg:text-[clamp(4.5rem,7.2vw,7.25rem)]"
+              style={{
+                fontFamily: '"Arial Narrow", "Roboto Condensed", sans-serif',
+                fontStretch: "condensed",
+              }}
             >
-              <span className="block text-[#142238] lg:whitespace-nowrap">{aboutData.heading}</span>
-              <span className="block text-[#527FDF] lg:whitespace-nowrap">{aboutData.highlightedHeading}</span>
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  variants={{
+                    hidden: { y: "110%" },
+                    visible: {
+                      y: 0,
+                      transition: {
+                        duration: reduceMotion ? 0 : 0.75,
+                        ease: [0.22, 1, 0.36, 1],
+                      },
+                    },
+                  }}
+                  className="block"
+                >
+                  ABOUT
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  variants={{
+                    hidden: { y: "110%" },
+                    visible: {
+                      y: 0,
+                      transition: {
+                        duration: reduceMotion ? 0 : 0.75,
+                        ease: [0.22, 1, 0.36, 1],
+                      },
+                    },
+                  }}
+                  className="block text-[#607FC5]"
+                >
+                  ME.
+                </motion.span>
+              </span>
             </motion.h2>
 
-            <motion.span
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.65, delay: 0.24 }}
-              className="relative mt-4 block h-px w-full origin-left bg-[#DCE3ED]"
-            >
-              <motion.span
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.25 }}
-                className="absolute left-0 top-0 h-px w-9 origin-left bg-[#527FDF]"
+            <ul className="mt-6 flex flex-col gap-y-3 text-[10px] font-medium tracking-[0.17em] text-[#555D6B]">
+              {supportingWords.map((word, index) => (
+                <motion.li
+                  key={word}
+                  initial={reduceMotion ? false : { opacity: 0, x: -8 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.8 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: reduceMotion ? 0 : index * 0.08,
+                  }}
+                  className="flex items-center gap-2.5"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-px w-4 bg-[#607FC5]"
+                  />
+                  {word}
+                </motion.li>
+              ))}
+            </ul>
+          </div>
+
+          <figure className="order-2 mx-auto w-full max-w-[410px] md:col-span-1 lg:col-span-1">
+            <div ref={portraitRef} className="relative aspect-[3/4]">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 translate-x-3 translate-y-3 border border-[#D9DDE3]"
               />
-            </motion.span>
+              <motion.div
+                initial={reduceMotion ? false : "hidden"}
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.35 }}
+                variants={{
+                  hidden: { opacity: 0, y: reduceMotion ? 0 : 12 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: {
+                      duration: reduceMotion ? 0 : 0.75,
+                      ease: [0.22, 1, 0.36, 1],
+                    },
+                  },
+                }}
+                className="absolute inset-0"
+              >
+                <motion.div
+                  variants={{
+                    hidden: {
+                      clipPath: reduceMotion ? "inset(0 0 0% 0)" : "inset(0 0 100% 0)",
+                    },
+                    visible: {
+                      clipPath: "inset(0 0 0% 0)",
+                      transition: {
+                        duration: reduceMotion ? 0 : 0.9,
+                        ease: [0.22, 1, 0.36, 1],
+                      },
+                    },
+                  }}
+                  className="absolute inset-0 overflow-hidden border border-[#D9DDE3] bg-[#E3E4E4]"
+                >
+                  <motion.div
+                    style={{ y: reduceMotion ? 0 : portraitY }}
+                    className="absolute inset-[-2%]"
+                  >
+                    <Image
+                      src={aboutData.image}
+                      alt="Ashish Chaudhary, founder of Northrop Management"
+                      fill
+                      loading="eager"
+                      sizes="(max-width: 767px) 90vw, (max-width: 1023px) 42vw, 32vw"
+                      className="object-cover grayscale"
+                    />
+                  </motion.div>
+                </motion.div>
+              </motion.div>
+            </div>
+            <figcaption className="mt-5">
+              <p className="mb-2 text-[10px] font-semibold tracking-[0.16em] text-[#607FC5]">
+                {aboutData.portraitCaption}
+              </p>
+              <p className="text-xl font-semibold tracking-[-0.03em]">
+                {heroData.brand}
+              </p>
+              <p className="mt-1 text-[10px] font-medium capitalize tracking-[0.12em] text-[#555D6B]">
+                {designation}
+              </p>
+            </figcaption>
+          </figure>
+
+          <div className="order-3 md:col-span-1 lg:col-span-1">
+            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#607FC5]">
+              PROFILE &amp; VISION
+            </p>
+            <h3 className="mb-5 text-[clamp(2rem,3.3vw,3rem)] font-semibold leading-[1.05] tracking-[-0.055em]">
+              <motion.span
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="block"
+              >
+                {aboutData.heading}
+              </motion.span>
+              <motion.span
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{
+                  duration: 0.6,
+                  delay: reduceMotion ? 0 : 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="block text-[#607FC5]"
+              >
+                {aboutData.highlightedHeading}
+              </motion.span>
+            </h3>
 
             <motion.p
+              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.65, delay: 0.16 }}
-              className="mt-4 max-w-[560px] text-base font-medium leading-[1.65] text-[#344258]"
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="text-sm leading-6 text-[#555D6B]"
             >
               {aboutData.introduction}
             </motion.p>
-
             <motion.p
+              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.65, delay: 0.23 }}
-              className="mt-3 max-w-[560px] text-sm leading-[1.65] text-[#64748B]"
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{
+                duration: 0.55,
+                delay: reduceMotion ? 0 : 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="mt-4 text-sm leading-6 text-[#555D6B]"
             >
               {aboutData.description}
             </motion.p>
 
             <motion.a
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, delay: 0.31 }}
               href={aboutData.ctaHref}
-              className="mt-5 inline-flex min-h-11 items-center gap-7 rounded-[4px] bg-[#182238] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_8px_18px_rgba(20,34,56,.12)] transition-colors hover:bg-[#263653] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#527FDF]"
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative mt-7 inline-flex min-h-12 items-center justify-between gap-10 border border-[#151515] px-5 py-3 text-sm font-medium transition-colors hover:border-[#607FC5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#607FC5]"
             >
-              {aboutData.ctaLabel}
-              <ArrowUpRight size={17} className="text-[#BFD0F2]" />
+              <span>{aboutData.ctaLabel}</span>
+              <ArrowUpRight
+                aria-hidden="true"
+                size={17}
+                className="text-[#607FC5] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-px -top-px h-3 w-3 border-l border-t border-[#607FC5] transition-all duration-300 group-hover:h-full group-hover:w-full"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-px -top-px h-3 w-3 border-r border-t border-[#607FC5] transition-all duration-300 group-hover:h-full group-hover:w-full"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-px -left-px h-3 w-3 border-b border-l border-[#607FC5] transition-all duration-300 group-hover:h-full group-hover:w-full"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-px -right-px h-3 w-3 border-b border-r border-[#607FC5] transition-all duration-300 group-hover:h-full group-hover:w-full"
+              />
             </motion.a>
-          </motion.div>
+          </div>
         </div>
 
+        <div className="mt-10 border-t border-[#D9DDE3]">
+          <motion.div
+            initial={reduceMotion ? false : { scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.8,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="h-px origin-left bg-[#607FC5]"
+          />
+          <div className="grid sm:grid-cols-2 sm:divide-x sm:divide-[#D9DDE3]">
+            {aboutData.floatingCards.map((item, index) => (
+              <motion.div
+                key={item.label}
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.7 }}
+                transition={{
+                  duration: 0.5,
+                  delay: reduceMotion ? 0 : index * 0.08,
+                }}
+                className={`flex items-center gap-5 py-5 sm:px-6 ${
+                  index === 0 ? "sm:pl-0" : ""
+                }`}
+              >
+                <span className="font-mono text-xs text-[#607FC5]">
+                  0{index + 1}
+                </span>
+                <div>
+                  <p className="text-[9px] font-semibold tracking-[0.18em] text-[#555D6B]">
+                    {item.label}
+                  </p>
+                  <p className="mt-1 text-base font-medium tracking-[-0.02em]">
+                    {item.value}.
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

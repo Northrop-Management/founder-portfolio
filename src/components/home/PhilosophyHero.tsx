@@ -1,4 +1,3 @@
-import Navbar from "@/components/layout/Navbar";
 import { philosophyPageContent } from "@/data/philosophy.data";
 
 export default function PhilosophyHero() {
@@ -7,7 +6,6 @@ export default function PhilosophyHero() {
       aria-labelledby="philosophy-page-heading"
       className="relative isolate min-h-[360px] overflow-hidden bg-[#192233] px-5 pb-12 pt-9 text-white md:min-h-[410px] md:px-[5%] md:pb-16 md:pt-12"
     >
-      <Navbar placement="philosophy" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-70"

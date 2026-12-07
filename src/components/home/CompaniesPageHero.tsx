@@ -1,4 +1,3 @@
-import Navbar from "@/components/layout/Navbar";
 import { companiesPageContent } from "@/data/companiesPage";
 
 export default function CompaniesPageHero() {
@@ -7,7 +6,6 @@ export default function CompaniesPageHero() {
       aria-labelledby="companies-page-heading"
       className="relative isolate overflow-hidden bg-[#1B2437] px-[5%] pb-12 pt-12 text-white md:pb-14 md:pt-14 lg:pb-16"
     >
-      <Navbar placement="companies" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 right-0 z-0 w-1/2 opacity-70"

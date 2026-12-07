@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import PhilosophyHero from "@/components/home/PhilosophyHero";
-import PhilosophyPerspectiveSection from "@/components/home/PhilosophyPerspectiveSection";
-import PhilosophyClosingCTA from "@/components/home/PhilosophyClosingCTA";
-import { philosophyPerspectives } from "@/data/philosophy.data";
+import PhilosophyScrollExperience, {
+  PhilosophyClosingSection,
+} from "@/components/home/PhilosophyScrollExperience";
 
 export const metadata: Metadata = {
   title: "Philosophy | Ashish Chaudhary",
@@ -13,14 +12,8 @@ export const metadata: Metadata = {
 export default function PhilosophyPage() {
   return (
     <main>
-      <PhilosophyHero />
-      {philosophyPerspectives.map((perspective) => (
-        <PhilosophyPerspectiveSection
-          key={perspective.id}
-          perspective={perspective}
-        />
-      ))}
-      <PhilosophyClosingCTA />
+      <PhilosophyScrollExperience />
+     
     </main>
   );
 }

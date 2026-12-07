@@ -1,6 +1,7 @@
 
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { LayoutGroup } from "motion/react";
 import Navbar from "@/components/layout/Navbar";
 import "./globals.css";
 
@@ -20,10 +21,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={geist.className}>
-        <Navbar />
-        {children}
+        <LayoutGroup id="portfolio-navigation">
+          <Navbar />
+          {children}
+        </LayoutGroup>
       </body>
     </html>
   );

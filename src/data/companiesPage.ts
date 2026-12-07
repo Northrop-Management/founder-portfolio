@@ -1,3 +1,27 @@
+export type CompanyCopyBlock =
+  | string
+  | {
+      before?: string;
+      emphasized: string;
+      after?: string;
+    };
+
+export type InstitutionDetailsContent = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  introduction: CompanyCopyBlock[];
+  sections: {
+    heading: string;
+    paragraphs?: CompanyCopyBlock[];
+    items?: {
+      heading: string;
+      paragraphs: CompanyCopyBlock[];
+    }[];
+  }[];
+};
+
 export const companiesPageContent = {
   hero: {
     label: "04 — COMPANIES",
@@ -5,15 +29,12 @@ export const companiesPageContent = {
     tagline: "Building institutions with purpose and perspective.",
   },
   introduction: {
-    label: "THE INSTITUTIONS",
+    label: "COMPANIES",
+    selectedLabel: "SELECTED VENTURES",
     heading: {
-      first: "Two institutions.",
-      highlighted: "A shared purpose.",
+      first: "Building what",
+      highlighted: "matters.",
     },
-    paragraphs: [
-      "From professional experience to institution building.",
-      "A commitment to independent thinking, responsible ambition, and the creation of lasting institutional value.",
-    ],
   },
   closing: {
     eyebrow: "LOOKING FORWARD",
@@ -158,7 +179,7 @@ export const companiesPageContent = {
         ],
       },
     ],
-  },
+  } satisfies InstitutionDetailsContent,
   researchFoundationAbout: {
     id: "northrop-research-foundation",
     eyebrow: "ABOUT NRF",
@@ -198,45 +219,30 @@ export const companiesPageContent = {
         ],
       },
     ],
-  },
+  } satisfies InstitutionDetailsContent,
   institutions: [
     {
       id: "northrop-management",
-      number: "01 / THE COMPANY",
-      category: "Advisory & Consulting",
+      number: "VENTURE 01",
       name: "Northrop Management Private Limited",
+      displayName: "Northrop Management",
       description:
-        "Financial intelligence, assurance, transaction advisory, risk, and governance solutions across India.",
-      highlights: [
-        "Financial and institutional advisory",
-        "Data intelligence, AI and technology-enabled operations",
-        "Integrated systems, strategic thinking and execution",
-      ],
-      actionLabel: "Explore Northrop Management",
+        "Providing financial intelligence, assurance, transaction advisory, risk management, and governance solutions to help businesses and institutions across India make informed decisions, strengthen financial integrity, and create sustainable long-term value.",
+      logoSrc: "/images/northrop-management-pattern.jpeg",
+      exploreHref: "/companies/northrop-management",
       websiteLabel: "Visit Website",
       websiteHref: "https://northropindia.com/",
-      visualTitle: "NORTHROP",
-      visualSubtitle: "MANAGEMENT",
-      visualTheme: "dark",
     },
     {
       id: "northrop-research-foundation",
-      number: "02 / THE FOUNDATION",
-      category: "Research Foundation",
+      number: "VENTURE 02",
       name: "The Northrop Research Foundation",
       description:
-        "Advancing knowledge and long-term value through research-led initiatives.",
-      highlights: [
-        "Unmanned aerial systems",
-        "Jet propulsion",
-        "Human protection and safety",
-      ],
-      actionLabel: "Explore Northrop",
+        "Advancing knowledge and creating sustainable long-term value through research-led initiatives that encourage informed decision-making, foster meaningful insights, and contribute to institutional development and responsible growth.",
+      logoSrc: "/images/northrop-research-foundation.jpeg",
+      exploreHref: "/companies/research-foundation",
       websiteLabel: "Visit Website",
       websiteHref: "https://northropindia.com/",
-      visualTitle: "NORTHROP",
-      visualSubtitle: "RESEARCH FOUNDATION",
-      visualTheme: "light",
     },
   ],
 };

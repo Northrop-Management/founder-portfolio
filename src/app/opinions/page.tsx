@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import ArticlesAndOpinions from "@/components/home/ArticlesAndOpinions";
-import OpinionsPageHero from "@/components/home/OpinionsPageHero";
 
 export const metadata: Metadata = {
   title: "Opinions | Ashish Chaudhary",
@@ -11,7 +10,6 @@ export const metadata: Metadata = {
 export default function OpinionsPage() {
   return (
     <main>
-      <OpinionsPageHero />
       <ArticlesAndOpinions />
     </main>
   );

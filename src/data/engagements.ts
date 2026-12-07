@@ -14,21 +14,12 @@ export interface EngagementCategory {
 }
 
 export const engagementPageContent = {
-  label: "03 / PROJECTS",
+  
   heading: "Experience Across",
   highlightedHeading: "Institutions.",
   description: "Selected professional engagements across diverse industries.",
   disclaimer:
     "Selected professional engagements — not necessarily direct clients.",
-};
-
-export const engagementHeroContent = {
-  label: "03 — SELECTED ENGAGEMENTS",
-  heading: {
-    first: "Selected",
-    second: "Engagements.",
-  },
-  tagline: "Experience. Perspective. Institutional understanding.",
 };
 
 export const behindTheWorkContent = {

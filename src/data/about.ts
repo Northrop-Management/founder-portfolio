@@ -1,11 +1,6 @@
 
 export const aboutData = {
-  pageHero: {
-    label: "01 — ABOUT",
-    heading: "About.",
-  },
-  label: "02 / ABOUT",
-
+  
   heading: "Independent Thinking.",
   highlightedHeading: "Institutional Impact.",
   portraitCaption: "The Individual Behind the Vision",
@@ -31,13 +26,6 @@ export const aboutData = {
     { index: "03", numeric: "Global", label: "Professional Perspective" },
     { index: "04", numeric: "Complex", label: "Business Environments" },
   ],
-  closing: {
-    eyebrow: "LOOKING FORWARD",
-    heading: "Building with Purpose.",
-    description: "From independent thinking to meaningful impact.",
-    buttonLabel: "Explore My Work",
-    href: "/projects",
-  },
 
   floatingCards: [
     {

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Navbar from "@/components/layout/Navbar";
 import { opinionIntroduction } from "@/data/opinions";
 
 export default function OpinionsPageHero() {
@@ -14,7 +13,7 @@ export default function OpinionsPageHero() {
         fill
         loading="eager"
         sizes="100vw"
-        className="opinions-hero-background object-cover object-center"
+        className="object-cover object-center"
       />
       <div
         aria-hidden="true"
@@ -24,10 +23,6 @@ export default function OpinionsPageHero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081528]/35 via-transparent to-[#081528]/20"
       />
-
-      <div className="absolute right-5 top-6 z-30 md:contents">
-        <Navbar placement="opinions" />
-      </div>
 
       <div className="relative z-10 mx-auto flex min-h-[min(92svh,820px)] w-full max-w-[1500px] items-center px-5 pb-16 pt-32 sm:px-10 md:px-12 md:pb-20 md:pt-28 lg:px-20">
         <div className="max-w-[720px]">

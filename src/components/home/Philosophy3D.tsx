@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float } from "@react-three/drei";
-import { useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import * as THREE from "three";
 
 import type { PhilosophyObjectType } from "@/data/philosophy.data";
@@ -163,6 +163,11 @@ function ObjectModel({
   reduceMotion,
 }: ObjectModelProps) {
   const group = useRef<THREE.Group>(null);
+  const keepUpright =
+    type === "india" ||
+    type === "comfort" ||
+    type === "competition" ||
+    type === "standards";
 
   useFrame((state, delta) => {
     const object = group.current;
@@ -180,7 +185,11 @@ function ObjectModel({
       2.5,
       delta,
     );
-    object.rotation.z += delta * 0.035;
+    if (keepUpright) {
+      object.rotation.z = 0;
+    } else {
+      object.rotation.z += delta * 0.035;
+    }
   });
 
   const model = (
@@ -489,7 +498,11 @@ function ObjectModel({
       {reduceMotion ? (
         model
       ) : (
-        <Float speed={0.7} rotationIntensity={0.08} floatIntensity={0.16}>
+        <Float
+          speed={0.7}
+          rotationIntensity={keepUpright ? 0 : 0.08}
+          floatIntensity={0.16}
+        >
           {model}
         </Float>
       )}
@@ -500,34 +513,71 @@ function ObjectModel({
 export default function Philosophy3D({ type, active }: Props) {
   const reduceMotion = useReducedMotion();
   const dpr = useCanvasDpr();
+  const [displayedType, setDisplayedType] = useState(type);
+  const [transitionPhase, setTransitionPhase] = useState<
+    "idle" | "exit" | "enter"
+  >("idle");
+  const requestedType = useRef(type);
+
+  useEffect(() => {
+    if (requestedType.current === type) return;
+
+    requestedType.current = type;
+    setTransitionPhase("exit");
+  }, [type]);
+
+  const handleTransitionComplete = () => {
+    if (transitionPhase === "exit") {
+      setDisplayedType(requestedType.current);
+      setTransitionPhase("enter");
+    } else if (transitionPhase === "enter") {
+      setTransitionPhase("idle");
+    }
+  };
 
   return (
     <div className="h-full w-full">
-      <Canvas
-        frameloop={reduceMotion ? "demand" : "always"}
-        dpr={dpr}
-        camera={{ position: [0, 0, 5.4], fov: 40 }}
-        gl={{
-          alpha: true,
-          antialias: true,
-          powerPreference: "low-power",
+      <motion.div
+        className="h-full w-full"
+        initial={false}
+        animate={
+          transitionPhase === "exit"
+            ? { opacity: 0, scale: 0.9, rotateY: 7 }
+            : { opacity: 1, scale: 1, rotateY: 0 }
+        }
+        transition={{
+          duration: reduceMotion ? 0 : transitionPhase === "exit" ? 0.18 : 0.32,
+          ease: transitionPhase === "exit" ? "easeIn" : "easeOut",
         }}
+        onAnimationComplete={handleTransitionComplete}
+        style={{ transformPerspective: 800, transformOrigin: "center" }}
       >
-        <ambientLight intensity={1.35} />
-        <directionalLight
-          position={[4, 5, 5]}
-          intensity={2.2}
-          color="#DCEBFF"
-          castShadow
-        />
-        <pointLight position={[-3, -2, 3]} intensity={3.5} color="#6381CE" />
-        <pointLight position={[2, 1, -3]} intensity={2} color="#A9C9FF" />
-        <ObjectModel
-          type={type}
-          active={active}
-          reduceMotion={Boolean(reduceMotion)}
-        />
-      </Canvas>
+        <Canvas
+          frameloop={reduceMotion ? "demand" : "always"}
+          dpr={dpr}
+          camera={{ position: [0, 0, 5.4], fov: 40 }}
+          gl={{
+            alpha: true,
+            antialias: true,
+            powerPreference: "low-power",
+          }}
+        >
+          <ambientLight intensity={1.35} />
+          <directionalLight
+            position={[4, 5, 5]}
+            intensity={2.2}
+            color="#DCEBFF"
+            castShadow
+          />
+          <pointLight position={[-3, -2, 3]} intensity={3.5} color="#6381CE" />
+          <pointLight position={[2, 1, -3]} intensity={2} color="#A9C9FF" />
+          <ObjectModel
+            type={displayedType}
+            active={active}
+            reduceMotion={Boolean(reduceMotion)}
+          />
+        </Canvas>
+      </motion.div>
     </div>
   );
 }
