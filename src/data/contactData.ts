@@ -11,7 +11,7 @@ export const contactData = {
     highlight: " talk.",
   },
   supportingWords: ["CONNECT.", "COLLABORATE."],
-  formEyebrow: "CONTACT / 01",
+  formEyebrow: "CONTACT",
   formTitle: "Send a message.",
   submitLabel: "Send message",
   sendingLabel: "Sending message",

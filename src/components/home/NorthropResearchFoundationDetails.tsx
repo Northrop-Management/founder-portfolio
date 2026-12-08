@@ -25,19 +25,19 @@ const perspectiveLabels = [
 const perspectiveIcons = [Plane, ShieldCheck, Boxes, Building2];
 const researchDomains = [
   {
-    number: "01 / AERIAL",
+    label: "AERIAL",
     title: "Unmanned Aerial Systems",
     description: "Autonomy and aerial research.",
     art: "drone",
   },
   {
-    number: "02 / PROPULSION",
+    label: "PROPULSION",
     title: "Jet Propulsion",
     description: "Propulsion research and engineering.",
     art: "turbine",
   },
   {
-    number: "03 / PROTECTION",
+    label: "PROTECTION",
     title: "Human Protection & Safety",
     description: "Protective systems and human safety.",
     art: "shield",
@@ -103,7 +103,7 @@ export default function NorthropResearchFoundationDetails() {
             </div>
 
             <div className="relative min-h-[300px] overflow-hidden rounded-[18px] border border-[#E6E7E9] bg-white p-3 sm:p-5 md:min-h-0">
-              <TurbineArt idPrefix="hero-turbine" />
+              <TurbineArt idPrefix="hero-turbine" reduceMotion={reduceMotion} />
             </div>
           </div>
 
@@ -126,7 +126,7 @@ export default function NorthropResearchFoundationDetails() {
           className="rounded-2xl bg-[#F5F6F8] px-5 py-10 sm:px-8 sm:py-12 lg:px-14 lg:py-16"
         >
           <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#7188D2]">
-            01 / The purpose
+            The purpose
           </p>
           <div className="mt-8 grid gap-8 md:grid-cols-[0.95fr_1.05fr] md:gap-10 lg:gap-14">
             <h2
@@ -155,7 +155,7 @@ export default function NorthropResearchFoundationDetails() {
           className="rounded-2xl bg-[#F4F5F7] px-5 py-10 sm:px-6 sm:py-12 lg:px-6 lg:py-12"
         >
           <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#7188D2]">
-            02 / Research domains
+            Research domains
           </p>
           <h2
             id="domains-title"
@@ -171,16 +171,23 @@ export default function NorthropResearchFoundationDetails() {
               >
                 <div className="aspect-[1.12] overflow-hidden bg-[#F9FAFB]">
                   <div className="h-full w-full p-3 transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
-                    {domain.art === "drone" && <DroneArt />}
-                    {domain.art === "turbine" && (
-                      <TurbineArt idPrefix="domain-turbine" />
+                    {domain.art === "drone" && (
+                      <DroneArt reduceMotion={reduceMotion} />
                     )}
-                    {domain.art === "shield" && <ShieldArt />}
+                    {domain.art === "turbine" && (
+                      <TurbineArt
+                        idPrefix="domain-turbine"
+                        reduceMotion={reduceMotion}
+                      />
+                    )}
+                    {domain.art === "shield" && (
+                      <ShieldArt reduceMotion={reduceMotion} />
+                    )}
                   </div>
                 </div>
                 <div className="px-4 pb-4 pt-3 sm:px-5 sm:pb-5">
                   <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#687180] sm:text-xs">
-                    {domain.number}
+                    {domain.label}
                   </p>
                   <h3 className="mt-2 text-base font-semibold leading-6 text-[#222835] sm:text-lg">
                     {domain.title}
@@ -205,7 +212,7 @@ export default function NorthropResearchFoundationDetails() {
           className="rounded-2xl bg-[#F4F5F7] px-5 py-10 sm:px-8 sm:py-12 lg:px-3 lg:py-12"
         >
           <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#7188D2]">
-            03 / Our perspectives
+            Our perspectives
           </p>
           <h2
             id="perspectives-title"
@@ -232,9 +239,6 @@ export default function NorthropResearchFoundationDetails() {
                       : "text-[#526071] hover:bg-white/70"
                   }`}
                 >
-                  <span className="text-sm font-medium text-[#7188D2]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <span className="flex-1 text-sm font-medium sm:text-base">
                     {label}
                   </span>
@@ -284,7 +288,7 @@ export default function NorthropResearchFoundationDetails() {
           className="rounded-2xl bg-[#10131B] px-5 py-10 text-white sm:px-8 sm:py-12 lg:px-8 lg:py-14"
         >
           <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#A9B9E8]">
-            04 / The research horizon
+            The research horizon
           </p>
           <div className="mt-7 grid items-center gap-6 md:grid-cols-[1fr_0.9fr] lg:gap-10">
             <div>
@@ -300,7 +304,7 @@ export default function NorthropResearchFoundationDetails() {
               </p>
             </div>
             <div className="mx-auto w-full max-w-[400px]">
-              <AtomArt />
+              <AtomArt reduceMotion={reduceMotion} />
             </div>
           </div>
           <p className="mt-8 text-center text-[10px] font-medium uppercase tracking-[0.24em] text-[#A9B9E8] sm:text-xs sm:tracking-[0.34em]">
@@ -351,7 +355,13 @@ export default function NorthropResearchFoundationDetails() {
   );
 }
 
-function TurbineArt({ idPrefix }: { idPrefix: string }) {
+function TurbineArt({
+  idPrefix,
+  reduceMotion,
+}: {
+  idPrefix: string;
+  reduceMotion: boolean;
+}) {
   const bladeGradient = `${idPrefix}-blade`;
   const hubGradient = `${idPrefix}-hub`;
 
@@ -385,7 +395,15 @@ function TurbineArt({ idPrefix }: { idPrefix: string }) {
         stroke="#D8DCE1"
         strokeWidth="8"
       />
-      <g>
+      <motion.g
+        animate={reduceMotion ? undefined : { rotate: 360 }}
+        transition={{
+          duration: reduceMotion ? 0 : 18,
+          ease: "linear",
+          repeat: Infinity,
+        }}
+        style={{ transformBox: "view-box", transformOrigin: "center" }}
+      >
         {Array.from({ length: 30 }, (_, index) => (
           <path
             key={index}
@@ -397,23 +415,23 @@ function TurbineArt({ idPrefix }: { idPrefix: string }) {
             strokeLinejoin="round"
           />
         ))}
-      </g>
-      <circle cx="500" cy="500" r="154" fill={`url(#${hubGradient})`} />
-      <circle
-        cx="500"
-        cy="500"
-        r="102"
-        fill="none"
-        stroke="#E4E6E8"
-        strokeWidth="12"
-      />
-      <circle cx="500" cy="500" r="54" fill={`url(#${hubGradient})`} />
-      <circle cx="478" cy="477" r="16" fill="#FFFFFF" opacity="0.7" />
+        <circle cx="500" cy="500" r="154" fill={`url(#${hubGradient})`} />
+        <circle
+          cx="500"
+          cy="500"
+          r="102"
+          fill="none"
+          stroke="#E4E6E8"
+          strokeWidth="12"
+        />
+        <circle cx="500" cy="500" r="54" fill={`url(#${hubGradient})`} />
+        <circle cx="478" cy="477" r="16" fill="#FFFFFF" opacity="0.7" />
+      </motion.g>
     </svg>
   );
 }
 
-function DroneArt() {
+function DroneArt({ reduceMotion }: { reduceMotion: boolean }) {
   return (
     <svg
       role="img"
@@ -442,18 +460,34 @@ function DroneArt() {
         [150, 340],
         [450, 340],
       ].map(([x, y]) => (
-        <g key={`${x}-${y}`}>
-          <ellipse
-            cx={x}
-            cy={y}
-            rx="64"
-            ry="15"
-            fill="#D9DEE4"
-            stroke="#68727E"
-            strokeWidth="5"
-          />
-          <ellipse cx={x} cy={y} rx="8" ry="7" fill="#53606D" />
-          <circle cx={x} cy={y} r="23" fill="none" stroke="#89939F" strokeWidth="5" />
+        <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
+          <motion.g
+            animate={reduceMotion ? undefined : { rotate: 360 }}
+            transition={{
+              duration: reduceMotion ? 0 : 1.6,
+              ease: "linear",
+              repeat: Infinity,
+            }}
+          >
+            <ellipse
+              cx="0"
+              cy="0"
+              rx="64"
+              ry="15"
+              fill="#D9DEE4"
+              stroke="#68727E"
+              strokeWidth="5"
+            />
+            <ellipse cx="0" cy="0" rx="8" ry="7" fill="#53606D" />
+            <circle
+              cx="0"
+              cy="0"
+              r="23"
+              fill="none"
+              stroke="#89939F"
+              strokeWidth="5"
+            />
+          </motion.g>
         </g>
       ))}
       <path
@@ -470,7 +504,7 @@ function DroneArt() {
   );
 }
 
-function ShieldArt() {
+function ShieldArt({ reduceMotion }: { reduceMotion: boolean }) {
   return (
     <svg
       role="img"
@@ -489,34 +523,44 @@ function ShieldArt() {
           <stop offset="1" stopColor="#A7CEE5" />
         </linearGradient>
       </defs>
-      <path
-        d="M 250 34 L 431 101 L 414 265 Q 392 360 250 425 Q 108 360 86 265 L 69 101 Z"
-        fill="url(#shield-outer)"
-        stroke="#314C6B"
-        strokeWidth="10"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M 250 77 L 387 127 L 374 258 Q 355 328 250 379 Q 145 328 126 258 L 113 127 Z"
-        fill="url(#shield-inner)"
-        stroke="#F8FCFF"
-        strokeWidth="8"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M 250 130 L 331 159 L 324 247 Q 314 292 250 326 Q 186 292 176 247 L 169 159 Z"
-        fill="#D5EBF8"
-        stroke="#6F9FC1"
-        strokeWidth="7"
-        strokeLinejoin="round"
-      />
-      <circle cx="250" cy="226" r="32" fill="#FDFEFF" />
-      <circle cx="250" cy="226" r="14" fill="#7188D2" />
+      <motion.g
+        animate={reduceMotion ? undefined : { scale: [1, 1.025, 1] }}
+        transition={{
+          duration: reduceMotion ? 0 : 3.2,
+          ease: "easeInOut",
+          repeat: Infinity,
+        }}
+        style={{ transformBox: "view-box", transformOrigin: "center" }}
+      >
+        <path
+          d="M 250 34 L 431 101 L 414 265 Q 392 360 250 425 Q 108 360 86 265 L 69 101 Z"
+          fill="url(#shield-outer)"
+          stroke="#314C6B"
+          strokeWidth="10"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M 250 77 L 387 127 L 374 258 Q 355 328 250 379 Q 145 328 126 258 L 113 127 Z"
+          fill="url(#shield-inner)"
+          stroke="#F8FCFF"
+          strokeWidth="8"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M 250 130 L 331 159 L 324 247 Q 314 292 250 326 Q 186 292 176 247 L 169 159 Z"
+          fill="#D5EBF8"
+          stroke="#6F9FC1"
+          strokeWidth="7"
+          strokeLinejoin="round"
+        />
+        <circle cx="250" cy="226" r="32" fill="#FDFEFF" />
+        <circle cx="250" cy="226" r="14" fill="#7188D2" />
+      </motion.g>
     </svg>
   );
 }
 
-function AtomArt() {
+function AtomArt({ reduceMotion }: { reduceMotion: boolean }) {
   return (
     <svg
       role="img"
@@ -546,37 +590,38 @@ function AtomArt() {
         strokeWidth="2"
         opacity="0.28"
       />
-      <ellipse
-        cx="240"
-        cy="180"
-        rx="130"
-        ry="56"
-        fill="none"
-        stroke="#A9B9E8"
-        strokeWidth="10"
-        transform="rotate(-32 240 180)"
-      />
-      <ellipse
-        cx="240"
-        cy="180"
-        rx="130"
-        ry="56"
-        fill="none"
-        stroke="#7188D2"
-        strokeWidth="10"
-        transform="rotate(32 240 180)"
-      />
-      <ellipse
-        cx="240"
-        cy="180"
-        rx="130"
-        ry="56"
-        fill="none"
-        stroke="#7D91C9"
-        strokeWidth="8"
-        transform="rotate(90 240 180)"
-        opacity="0.8"
-      />
+      {[
+        { color: "#A9B9E8", width: 10, angle: -32, duration: 16 },
+        { color: "#7188D2", width: 10, angle: 32, duration: 20 },
+        { color: "#7D91C9", width: 8, angle: 90, duration: 24 },
+      ].map((orbit, index) => (
+        <motion.g
+          key={orbit.angle}
+          animate={
+            reduceMotion
+              ? undefined
+              : { rotate: index === 1 ? -360 : 360 }
+          }
+          transition={{
+            duration: reduceMotion ? 0 : orbit.duration,
+            ease: "linear",
+            repeat: Infinity,
+          }}
+          style={{ transformBox: "view-box", transformOrigin: "center" }}
+        >
+          <ellipse
+            cx="240"
+            cy="180"
+            rx="130"
+            ry="56"
+            fill="none"
+            stroke={orbit.color}
+            strokeWidth={orbit.width}
+            transform={`rotate(${orbit.angle} 240 180)`}
+            opacity={index === 2 ? 0.8 : 1}
+          />
+        </motion.g>
+      ))}
       <circle cx="240" cy="180" r="40" fill="#8EA6E6" opacity="0.5" />
       <circle cx="240" cy="180" r="27" fill="#A9B9E8" />
       <circle cx="240" cy="180" r="12" fill="#F5F8FF" />

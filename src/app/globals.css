@@ -173,6 +173,33 @@ body {
   mask-image: radial-gradient(ellipse at bottom right, black, transparent 68%);
 }
 
+@keyframes northrop-management-image-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.09);
+  }
+}
+
+.northrop-management-hero-image {
+  animation: northrop-management-image-zoom 16s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+.approach-pillar-connector::before {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 12%;
+  left: 12%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: #9dadd8;
+  content: "";
+}
+
 @media (hover: hover) and (pointer: fine) {
   .institution-card:hover::before {
     opacity: 1;
@@ -180,6 +207,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .northrop-management-hero-image {
+    animation: none;
+  }
+
   .institution-card,
   .institution-card::before,
   .institution-card::after {

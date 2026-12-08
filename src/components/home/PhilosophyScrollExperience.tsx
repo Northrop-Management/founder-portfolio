@@ -186,7 +186,7 @@ export default function PhilosophyScrollExperience() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{
-                  duration: reduceMotion ? 0 : 0.2,
+                  duration: reduceMotion ? 0 : 0.35,
                   ease: "easeInOut",
                 }}
                 className={`absolute inset-x-0 ${
@@ -250,7 +250,22 @@ export default function PhilosophyScrollExperience() {
           <div className="mb-3 flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.18em] md:text-xs">
             <span className={philosophyTheme.label}>Scroll to explore ↓</span>
             <span className={philosophyTheme.label}>
-              {String(activeIndex + 1).padStart(2, "0")} /{" "}
+              <AnimatePresence initial={false} mode="sync">
+                <motion.span
+                  key={activeIndex}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.25,
+                    ease: "easeInOut",
+                  }}
+                  className="inline-block w-[2ch] text-right tabular-nums"
+                >
+                  {String(activeIndex + 1).padStart(2, "0")}
+                </motion.span>
+              </AnimatePresence>{" "}
+              /{" "}
               {String(philosophyPerspectives.length).padStart(2, "0")}
             </span>
           </div>

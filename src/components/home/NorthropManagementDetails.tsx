@@ -52,7 +52,7 @@ export default function NorthropManagementDetails({
               Back to companies
             </Link>
             <p className="pr-10 text-right text-[10px] font-medium uppercase tracking-[0.1em] text-[#7188D2] sm:pr-12 sm:text-xs">
-              01 / Northrop Management
+              Northrop Management
             </p>
           </div>
 
@@ -88,12 +88,9 @@ export default function NorthropManagementDetails({
                 alt="Abstract glass forms representing technology and connected systems"
                 fill
                 priority
+                quality={90}
                 sizes="(min-width: 1024px) 48vw, 100vw"
-                className="object-cover object-[62%_50%] saturate-[0.72] brightness-[1.18]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[#E9EFF8]/45"
+                className="northrop-management-hero-image object-cover object-[62%_50%]"
               />
             </div>
           </div>
@@ -115,7 +112,7 @@ export default function NorthropManagementDetails({
           className="rounded-2xl bg-[#F5F6F8] px-5 py-10 sm:px-8 sm:py-12 lg:px-14 lg:py-16"
         >
           <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#687180]">
-            01 / The conviction
+            The conviction
           </p>
           <div className="mt-8 grid gap-8 md:grid-cols-[0.95fr_1.05fr] md:gap-10 lg:gap-14">
             <h2
@@ -147,7 +144,7 @@ export default function NorthropManagementDetails({
           className="rounded-2xl bg-[#F4F5F7] px-5 py-10 sm:px-8 sm:py-12 lg:px-14 lg:py-16"
         >
           <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#7188D2]">
-            02 / The transformation
+            The transformation
           </p>
           <h2
             id="transformation-title"
@@ -197,7 +194,7 @@ export default function NorthropManagementDetails({
           className="rounded-2xl bg-[#F4F5F7] px-5 py-10 sm:px-8 sm:py-12 lg:px-6 lg:py-12"
         >
           <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#7188D2]">
-            03 / Our capabilities
+            Our capabilities
           </p>
           <h2
             id="capabilities-title"
@@ -248,7 +245,7 @@ export default function NorthropManagementDetails({
           className="rounded-2xl bg-[#11141C] px-5 py-10 text-white sm:px-8 sm:py-12 lg:px-14 lg:py-14"
         >
           <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#A9B9E8]">
-            04 / Our approach
+            Our approach
           </p>
           <h2
             id="approach-title"
@@ -262,18 +259,18 @@ export default function NorthropManagementDetails({
             The opportunity lies in bringing the two together.
           </p>
 
-          <div className="mt-12 flex flex-col items-center gap-5 sm:flex-row sm:justify-center sm:gap-0 lg:mt-14">
+          <div className="approach-pillar-connector relative mt-12 flex items-center justify-center gap-2 sm:gap-0 lg:mt-14">
             {approachPillars.map((pillar, index) => (
               <div
                 key={pillar}
-                className="relative flex size-[min(68vw,250px)] shrink-0 items-center justify-center rounded-full border-[3px] border-[#9DADD8] p-4 sm:size-[min(29vw,280px)] sm:-mr-7 last:sm:mr-0"
+                className="relative z-10 flex size-[min(25vw,100px)] shrink-0 items-center justify-center rounded-full border-[3px] border-[#9DADD8] bg-[#11141C] p-2 sm:size-[min(29vw,280px)] sm:-mr-7 sm:p-4 last:sm:mr-0"
               >
                 <div className="absolute inset-3 rounded-full border border-[#3A4257]" />
-                <div className="relative text-center">
-                  <p className="text-2xl text-[#A9B9E8]">
+                <div className="relative w-full text-center">
+                  <p className="text-base text-[#A9B9E8] sm:text-2xl">
                     {String(index + 1).padStart(2, "0")}
                   </p>
-                  <p className="mt-3 text-xl font-medium text-white sm:text-2xl">
+                  <p className="mt-1 text-[10px] font-medium leading-tight text-white sm:mt-3 sm:text-2xl">
                     {pillar}
                   </p>
                 </div>
@@ -307,7 +304,7 @@ export default function NorthropManagementDetails({
           className="rounded-2xl bg-[#F4F5F7] px-5 py-10 sm:px-8 sm:py-12 lg:px-14 lg:py-16"
         >
           <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#687180]">
-            05 / The larger ambition
+            The larger ambition
           </p>
           <div className="mt-5 grid gap-7 md:grid-cols-[0.9fr_1.1fr] md:gap-10 lg:gap-14">
             <h2

@@ -223,7 +223,7 @@ export const companiesPageContent = {
   institutions: [
     {
       id: "northrop-management",
-      number: "VENTURE 01",
+      number: "VENTURE",
       name: "Northrop Management Private Limited",
       displayName: "Northrop Management",
       description:
@@ -235,7 +235,7 @@ export const companiesPageContent = {
     },
     {
       id: "northrop-research-foundation",
-      number: "VENTURE 02",
+      number: "VENTURE",
       name: "The Northrop Research Foundation",
       description:
         "Advancing knowledge and creating sustainable long-term value through research-led initiatives that encourage informed decision-making, foster meaningful insights, and contribute to institutional development and responsible growth.",

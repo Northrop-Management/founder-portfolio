@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Syne } from "next/font/google";
 
@@ -143,7 +143,7 @@ export default function Navbar() {
                   isCompactNavigation
                     ? "absolute right-[48px] top-1/2 -translate-y-1/2 translate-x-2 whitespace-nowrap text-sm font-bold text-[#6381CE] opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
                     : isHomeCoverNavigation
-                      ? `${homeCoverFont.className} inline-block ${item.href === "/projects" ? "max-w-[9em]" : ""} text-[clamp(24px,2.4vw,40px)] font-bold leading-[1.15] tracking-[-0.5px] text-white transition-[color,translate] duration-300 ease-in-out group-hover:translate-x-[5px] group-hover:text-[#A7BDF5] group-focus-visible:translate-x-[5px] group-focus-visible:text-[#A7BDF5] motion-reduce:transition-none`
+                      ? `${homeCoverFont.className} inline-block ${item.href === "/projects" ? "max-w-[9em] pb-[0.12em]" : ""} text-[clamp(24px,2.4vw,40px)] font-bold leading-[1.15] tracking-[-0.5px] text-white transition-[color,translate] duration-300 ease-in-out group-hover:translate-x-[5px] group-hover:text-[#A7BDF5] group-focus-visible:translate-x-[5px] group-focus-visible:text-[#A7BDF5] motion-reduce:transition-none`
                       : "text-[15px] font-bold leading-6 md:text-lg"
                 }
               >
@@ -176,8 +176,10 @@ export default function Navbar() {
       </motion.nav>
 
       <div
-        className={`fixed right-5 top-5 z-[100] flex flex-col items-end ${
-          isCompactNavigation ? "lg:hidden" : "md:hidden"
+        className={`fixed right-2 top-2 z-[100] flex flex-col items-end ${
+          isCompactNavigation
+            ? `${mobileOpen ? "rounded-xl border border-[#D9DDE4] bg-[#F5F6F8]/95 p-1 shadow-lg backdrop-blur-md" : ""} lg:hidden`
+            : "md:hidden"
         }`}
       >
         <button
@@ -192,7 +194,23 @@ export default function Navbar() {
               : "text-[#A9C9FF] focus-visible:outline-[#A9C9FF]"
           }`}
         >
-          {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+          {mobileOpen ? (
+            <X size={19} />
+          ) : (
+            <svg
+              aria-hidden="true"
+              className="size-[22px]"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M7 6h10M7 12h10M7 18h10"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeWidth="2"
+              />
+            </svg>
+          )}
         </button>
         <nav
           id={mobileNavigationId}
@@ -202,7 +220,7 @@ export default function Navbar() {
           } flex-col ${
             isHomeCoverNavigation
               ? "w-[84vw] max-w-[340px] items-start gap-6"
-              : "items-end gap-0.5"
+              : "items-end gap-0.5 px-2 pb-2"
           }`}
         >
           {navigationItems.map((item) => {
@@ -221,7 +239,7 @@ export default function Navbar() {
                 }}
                 className={`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6381CE] ${
                   isHomeCoverNavigation
-                    ? `${homeCoverFont.className} block ${item.href === "/projects" ? "max-w-[9em]" : ""} w-full text-left text-[clamp(24px,2.4vw,40px)] font-bold leading-[1.15] tracking-[-0.5px] text-white transition-[color,translate] duration-300 ease-in-out hover:translate-x-[5px] hover:text-[#A7BDF5] focus-visible:translate-x-[5px] focus-visible:text-[#A7BDF5] motion-reduce:transition-none`
+                    ? `${homeCoverFont.className} block ${item.href === "/projects" ? "max-w-[9em] pb-[0.12em]" : ""} w-full text-left text-[clamp(24px,2.4vw,40px)] font-bold leading-[1.15] tracking-[-0.5px] text-white transition-[color,translate] duration-300 ease-in-out hover:translate-x-[5px] hover:text-[#A7BDF5] focus-visible:translate-x-[5px] focus-visible:text-[#A7BDF5] motion-reduce:transition-none`
                     : `border-b border-[#6381CE]/50 px-1 py-1 text-[13px] leading-5 transition-colors ${
                         isCompactNavigation
                           ? "font-bold text-[#6381CE] hover:text-[#6381CE]"

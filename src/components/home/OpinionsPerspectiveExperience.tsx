@@ -274,17 +274,30 @@ function PerspectivePanel({
             </p>
           </div>
 
-          <div className="relative z-10 mt-4">
+          <div className="relative z-10 mt-6">
             <HighlightedHeading opinion={active} compact={compact} />
           </div>
 
-          <div className="relative z-10 mt-2">
-            <p className="max-w-[760px] text-[14px] leading-[1.75] text-[#667085] md:text-[15px]">
-              {active.description}
-            </p>
+          <div
+            className={`relative z-10 mt-6 flex flex-col gap-6 ${
+              compact
+                ? ""
+                : "min-h-0 flex-1 justify-between overflow-y-auto"
+            }`}
+          >
+            <div className="max-w-full space-y-4">
+              {active.description.map((paragraph, index) => (
+                <p
+                  key={`${active.id}-description-${index}`}
+                  className="text-[15px] leading-[1.8] text-[#667085] md:text-[16px] lg:text-[17px]"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
 
             {active.articleTitle && active.articleUrl && (
-              <div className="mt-5 border-t border-[#E2E5EA] pt-4">
+              <div className={compact ? "" : "mt-auto pt-2"}>
                 <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#667085]">
                   Related Reading
                 </p>
