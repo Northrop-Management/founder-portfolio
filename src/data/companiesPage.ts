@@ -228,7 +228,7 @@ export const companiesPageContent = {
       displayName: "Northrop Management",
       description:
         "Providing financial intelligence, assurance, transaction advisory, risk management, and governance solutions to help businesses and institutions across India make informed decisions, strengthen financial integrity, and create sustainable long-term value.",
-      logoSrc: "/images/northrop-management-pattern.jpeg",
+      logoSrc: "/images/northrop-management-logo.jpeg",
       exploreHref: "/companies/northrop-management",
       websiteLabel: "Visit Website",
       websiteHref: "https://northropindia.com/",
@@ -236,7 +236,7 @@ export const companiesPageContent = {
     {
       id: "northrop-research-foundation",
       number: "VENTURE",
-      name: "The Northrop Research Foundation",
+      name: " Northrop Research Foundation",
       description:
         "Advancing knowledge and creating sustainable long-term value through research-led initiatives that encourage informed decision-making, foster meaningful insights, and contribute to institutional development and responsible growth.",
       logoSrc: "/images/northrop-research-foundation.jpeg",

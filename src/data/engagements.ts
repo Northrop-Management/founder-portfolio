@@ -102,30 +102,29 @@ export const engagementCategories: EngagementCategory[] = [
       "Experience involving post-merger work, financial due diligence, reporting, and buy-side advisory.",
     companies: [
       {
-        id: "findi",
-        name: "Findi–TSI",
-        detail: "Post-merger advisory",
-      },
-      {
-        id: "tsi",
-        name: "Transaction Solutions International (India)",
-        detail: "Statutory audit & group reporting",
-      },
-      {
-        id: "bankit",
-        name: "Bankit Services",
-        detail: "Statutory audit & group reporting",
-      },
-      {
-        id: "mdasinfra",
-        name: "M DAS Infra",
-        detail: "Buy-side due diligence & strategy",
-      },
-      {
-        id: "mdasretails",
-        name: "M DAS Retails LLP",
-        detail: "Buy-side due diligence & strategy",
-      },
+    id: "Globe Civil Projects",
+    name: "Globe Civil Projects Private Limited",
+  },
+  {
+    id: "Steel Infra Solutions",
+    name: "Steel Infra Solutions Private Limited",
+  },
+  {
+    id: "Vedant Jewels",
+    name: "Vedant Jewels Private Limited",
+  },
+  {
+    id: "Sheelvant Sons & Jewellers",
+    name: "Sheelvant Sons & Jewellers Pvt Limited",
+  },
+  {
+    id: "Globus Spirit",
+    name: "Globus Spirit Limited",
+  },
+  {
+    id: "Tams Global",
+    name: "Tams Global Private Limited",
+  },
     ],
   },
   {
@@ -140,16 +139,20 @@ export const engagementCategories: EngagementCategory[] = [
         name: "PTC India Finance",
       },
       {
-        id: "galaxy",
-        name: "Galaxy Automobiles",
+        id: "Ester Industries Limited",
+        name: "Ester Industries Limited",
       },
       {
-        id: "focus",
-        name: "Focus Energy",
+        id: "Sunbridge Agro Private Limite",
+        name: "Sunbridge Agro Private Limite",
       },
       {
         id: "pinkcity",
         name: "Pink City Expressway",
+      },
+      {
+        id: "Global Coal mining Private Limited",
+        name: "Global Coal mining Private Limited",
       },
     ],
   },
@@ -172,13 +175,16 @@ export const engagementCategories: EngagementCategory[] = [
         id: "canheal",
         name: "Canheal Foundation",
       },
+    {
+  id: "RAM MANOHAR",
+   name: `Ram Manohar Educational
+  and Samudai Bal Vikas Society`,
+},
       {
-        id: "deepak",
-        name: "Deepak Gupta Foundation",
-      },
-      {
-        id: "motherhood",
-        name: "Motherhood Foundation",
+        id: `Women Led Care 
+Foundatio`,
+        name: `Women Led Care 
+Foundation`,
       },
       {
         id: "meals",

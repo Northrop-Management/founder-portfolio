@@ -1,4 +1,5 @@
 import { contactData } from "@/data/contactData";
+import Link from "next/link";
 import ContactForm from "./ContactForm";
 import ContactOrbital from "./ContactOrbital";
 
@@ -10,13 +11,22 @@ export default function ContactSection() {
       className="min-h-[100svh] bg-[#10121A] p-3 text-[#17181D] sm:p-4 lg:p-6"
     >
       <div className="mx-auto flex min-h-[calc(100svh-1.5rem)] max-w-[1320px] flex-col overflow-hidden rounded-[16px] bg-[#F5F6F8] p-4 sm:min-h-[calc(100svh-2rem)] sm:p-6 lg:min-h-[calc(100svh-3rem)] lg:p-8">
-        <header className="flex items-center justify-between gap-4 border-b border-[#DADDE3] pb-4 sm:pb-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7188D2] sm:text-xs">
-            {contactData.formEyebrow}
-          </p>
-          <p className="pr-10 text-right text-[10px] font-medium uppercase tracking-[0.12em] text-[#444954] sm:pr-12 sm:text-xs">
-            {contactData.topStatements.right}
-          </p>
+        <header className="border-b border-[#DADDE3] pb-4 pt-2 sm:pb-5">
+          <Link
+            href="/"
+            className="mb-5 inline-flex items-center gap-3 whitespace-nowrap text-base font-bold tracking-[0.01em] text-[#07101D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6381CE]"
+          >
+            <span aria-hidden="true" className="size-2.5 bg-[#6381CE]" />
+            ASHISH CHAUDHARY<span className="-ml-2 text-[#6381CE]">.</span>
+          </Link>
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7188D2] sm:text-xs">
+              {contactData.formEyebrow}
+            </p>
+            <p className="pr-10 text-right text-[10px] font-medium uppercase tracking-[0.12em] text-[#444954] sm:pr-12 sm:text-xs">
+              {contactData.topStatements.right}
+            </p>
+          </div>
         </header>
 
         <div className="grid flex-1 gap-4 pt-4 sm:pt-6 md:grid-cols-[minmax(0,0.62fr)_minmax(0,1fr)] md:gap-0">

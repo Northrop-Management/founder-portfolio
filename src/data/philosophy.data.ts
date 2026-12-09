@@ -167,7 +167,7 @@ export const philosophyPerspectives: PhilosophyPerspective[] = [
     category: "INDIA",
     title: "On India.",
     description:
-      "We spent thirty years doing the world's work at a discount and called it growth. It was arbitrage, and arbitrage closes. Sustainable progress cannot depend indefinitely on cost advantages, outsourced expertise, or the execution of ideas conceived elsewhere. The next chapter must be defined by original thinking, technological innovation, intellectual ownership, and the creation of institutions capable of setting global standards. India has the talent, resources, and intellectual capacity to move beyond being a service provider and become a creator of globally significant businesses. The task is not to become a cheaper version of the developed world. It is to build something better, and the gap is nerve, not capability.",
+      "We spent decades doing the world's work at a discount and called it growth. It was arbitrage, and arbitrage closes. Sustainable progress cannot depend indefinitely on cost advantages, outsourced expertise, or the execution of ideas conceived elsewhere. The next chapter must be defined by original thinking, technological innovation, intellectual ownership, and the creation of institutions capable of setting global standards. India has the talent, resources, and intellectual capacity to move beyond being a service provider and become a creator of globally significant businesses. The task is not to become a cheaper version of the developed world. It is to build something better, and the gap is nerve, not capability.",
     background: "off-white",
     layout: "object-left",
     objectType: "india",

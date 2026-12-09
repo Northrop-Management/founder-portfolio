@@ -10,12 +10,12 @@ export default function CompaniesInstitutions() {
   return (
     <section
       aria-labelledby="companies-heading"
-      className="relative min-h-[100svh] overflow-hidden bg-[#FCFCFB] px-5 py-6 text-[#1C2028] sm:px-7 md:px-10 md:py-7"
+      className="relative min-h-[100svh] overflow-hidden bg-[#FCFCFB] px-5 pb-6 pt-16 text-[#1C2028] sm:px-7 md:px-10 md:pb-7 md:pt-20"
     >
       <div className="relative mx-auto w-full max-w-[1320px]">
         <header className="flex items-center justify-between gap-4 pr-10 sm:pr-12">
           <p className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.12em] text-[#6381CE] sm:text-xs">
-            <span aria-hidden="true" className="size-3 bg-[#6381CE]" />
+            
             {companiesPageContent.introduction.label}
           </p>
           <p className="text-[10px] font-normal uppercase tracking-normal text-[#62666D] sm:text-sm">

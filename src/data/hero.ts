@@ -1,6 +1,6 @@
 
 export const heroData = {
-  brand: "Ashish Chaudhary",
+  brand: "ASHISH CHAUDHARY.",
 
   label: "FOUNDER · NORTHROP MANAGEMENT",
 

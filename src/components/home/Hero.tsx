@@ -25,12 +25,6 @@ export default function Hero() {
           <span aria-hidden="true" className="h-2.5 w-2.5 bg-[#3B82F6]" />
           {heroData.brand}
         </Link>
-        <Link
-          href="/contact"
-          className="inline-flex min-h-10 items-center rounded-full border border-[#60A5FA]/50 bg-[#3B82F6]/15 px-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-[#60A5FA] hover:bg-[#3B82F6]/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60A5FA]"
-        >
-          Connect
-        </Link>
       </header>
 
       {/* Founder portrait */}

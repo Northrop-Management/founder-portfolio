@@ -87,9 +87,8 @@ export default function PhilosophyPerspectiveSection({
           }`}
         >
           <div
-            className={`flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.25em] md:text-xs ${theme.label}`}
+            className={`text-[11px] font-bold uppercase tracking-[0.25em] md:text-xs ${theme.label}`}
           >
-            <span className="h-px w-8 bg-current" aria-hidden="true" />
             <span>{perspective.number} / PERSPECTIVE</span>
           </div>
           <h2

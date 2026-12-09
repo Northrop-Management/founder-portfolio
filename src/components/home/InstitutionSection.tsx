@@ -92,7 +92,11 @@ function CompanyLogo({ institution }: { institution: Institution }) {
     <div
       role="img"
       aria-label={`${institution.name} logo`}
-      className="relative mt-3 flex h-14 w-28 items-center justify-center overflow-hidden border border-[#D9DDE5] bg-white p-2 transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      className={`relative mt-3 flex items-center justify-center overflow-hidden border border-[#D9DDE5] bg-white transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${
+        isFoundation
+          ? "h-14 w-28 p-2"
+          : "h-[64px] w-[220px] max-w-full p-1"
+      }`}
     >
       <Image
         src={institution.logoSrc}

@@ -460,7 +460,7 @@ export default function OpinionsPerspectiveExperience() {
       aria-label="Opinions and perspectives"
       className={`bg-white text-[#171E2F] ${
         compact
-          ? "px-5 py-8 sm:px-8"
+          ? "px-5 pb-8 pt-16 sm:px-8 sm:pt-16"
           : "relative sticky top-0 h-svh overflow-hidden"
       }`}
     >
@@ -468,12 +468,12 @@ export default function OpinionsPerspectiveExperience() {
         className={`mx-auto flex w-full max-w-[1440px] flex-col ${
           compact
             ? ""
-            : "h-full px-0 pb-5 pt-4 sm:px-2 md:px-8 md:pb-6 md:pt-5 lg:px-14"
+            : "h-full px-0 pb-5 pt-14 sm:px-2 md:px-8 md:pb-6 md:pt-16 lg:px-14"
         }`}
       >
         <header className="flex h-11 shrink-0 items-center justify-between gap-4 border-b border-[#DCE1E9] pr-12 text-[10px] font-bold uppercase tracking-[0.22em] text-[#3F5FAE] md:pr-0 md:text-xs">
           <p className="flex min-w-0 items-center gap-2.5 truncate">
-            <span aria-hidden="true" className="size-2 shrink-0 bg-[#3F5FAE]" />
+          
             <span className="truncate">Opinions / Perspectives</span>
           </p>
         </header>
